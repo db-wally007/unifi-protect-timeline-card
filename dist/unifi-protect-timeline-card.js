@@ -29,7 +29,7 @@ const ys = (e) => new ji(typeof e == "string" ? e : e + "", void 0, Ee), ft = (e
     throw Error("Value passed to 'css' function must be a 'css' function result: " + a + ". Use 'unsafeCSS' to pass non-literal values, but take care to ensure page security.");
   })(o) + e[r + 1], e[0]);
   return new ji(i, e, Ee);
-}, xs = (e, t) => {
+}, ks = (e, t) => {
   if (Te) e.adoptedStyleSheets = t.map((i) => i instanceof CSSStyleSheet ? i : i.styleSheet);
   else for (const i of t) {
     const s = document.createElement("style"), o = Ht.litNonce;
@@ -45,7 +45,7 @@ const ys = (e) => new ji(typeof e == "string" ? e : e + "", void 0, Ee), ft = (e
  * Copyright 2017 Google LLC
  * SPDX-License-Identifier: BSD-3-Clause
  */
-const { is: ks, defineProperty: Ss, getOwnPropertyDescriptor: $s, getOwnPropertyNames: Ts, getOwnPropertySymbols: Es, getPrototypeOf: As } = Object, te = globalThis, qe = te.trustedTypes, Cs = qe ? qe.emptyScript : "", Ms = te.reactiveElementPolyfillSupport, Mt = (e, t) => e, jt = { toAttribute(e, t) {
+const { is: xs, defineProperty: Ss, getOwnPropertyDescriptor: $s, getOwnPropertyNames: Ts, getOwnPropertySymbols: Es, getPrototypeOf: As } = Object, ee = globalThis, qe = ee.trustedTypes, Cs = qe ? qe.emptyScript : "", Ms = ee.reactiveElementPolyfillSupport, Pt = (e, t) => e, Gt = { toAttribute(e, t) {
   switch (t) {
     case Boolean:
       e = e ? Cs : null;
@@ -73,8 +73,8 @@ const { is: ks, defineProperty: Ss, getOwnPropertyDescriptor: $s, getOwnProperty
       }
   }
   return i;
-} }, Ae = (e, t) => !ks(e, t), je = { attribute: !0, type: String, converter: jt, reflect: !1, useDefault: !1, hasChanged: Ae };
-Symbol.metadata ??= Symbol("metadata"), te.litPropertyMetadata ??= /* @__PURE__ */ new WeakMap();
+} }, Ae = (e, t) => !xs(e, t), je = { attribute: !0, type: String, converter: Gt, reflect: !1, useDefault: !1, hasChanged: Ae };
+Symbol.metadata ??= Symbol("metadata"), ee.litPropertyMetadata ??= /* @__PURE__ */ new WeakMap();
 let wt = class extends HTMLElement {
   static addInitializer(t) {
     this._$Ei(), (this.l ??= []).push(t);
@@ -103,13 +103,13 @@ let wt = class extends HTMLElement {
     return this.elementProperties.get(t) ?? je;
   }
   static _$Ei() {
-    if (this.hasOwnProperty(Mt("elementProperties"))) return;
+    if (this.hasOwnProperty(Pt("elementProperties"))) return;
     const t = As(this);
     t.finalize(), t.l !== void 0 && (this.l = [...t.l]), this.elementProperties = new Map(t.elementProperties);
   }
   static finalize() {
-    if (this.hasOwnProperty(Mt("finalized"))) return;
-    if (this.finalized = !0, this._$Ei(), this.hasOwnProperty(Mt("properties"))) {
+    if (this.hasOwnProperty(Pt("finalized"))) return;
+    if (this.finalized = !0, this._$Ei(), this.hasOwnProperty(Pt("properties"))) {
       const i = this.properties, s = [...Ts(i), ...Es(i)];
       for (const o of s) this.createProperty(o, i[o]);
     }
@@ -156,7 +156,7 @@ let wt = class extends HTMLElement {
   }
   createRenderRoot() {
     const t = this.shadowRoot ?? this.attachShadow(this.constructor.shadowRootOptions);
-    return xs(t, this.constructor.elementStyles), t;
+    return ks(t, this.constructor.elementStyles), t;
   }
   connectedCallback() {
     this.renderRoot ??= this.createRenderRoot(), this.enableUpdating(!0), this._$EO?.forEach((t) => t.hostConnected?.());
@@ -172,14 +172,14 @@ let wt = class extends HTMLElement {
   _$ET(t, i) {
     const s = this.constructor.elementProperties.get(t), o = this.constructor._$Eu(t, s);
     if (o !== void 0 && s.reflect === !0) {
-      const r = (s.converter?.toAttribute !== void 0 ? s.converter : jt).toAttribute(i, s.type);
+      const r = (s.converter?.toAttribute !== void 0 ? s.converter : Gt).toAttribute(i, s.type);
       this._$Em = t, r == null ? this.removeAttribute(o) : this.setAttribute(o, r), this._$Em = null;
     }
   }
   _$AK(t, i) {
     const s = this.constructor, o = s._$Eh.get(t);
     if (o !== void 0 && this._$Em !== o) {
-      const r = s.getPropertyOptions(o), a = typeof r.converter == "function" ? { fromAttribute: r.converter } : r.converter?.fromAttribute !== void 0 ? r.converter : jt;
+      const r = s.getPropertyOptions(o), a = typeof r.converter == "function" ? { fromAttribute: r.converter } : r.converter?.fromAttribute !== void 0 ? r.converter : Gt;
       this._$Em = o;
       const n = a.fromAttribute(i, r.type);
       this[o] = n ?? this._$Ej?.get(o) ?? n, this._$Em = null;
@@ -256,14 +256,14 @@ let wt = class extends HTMLElement {
   firstUpdated(t) {
   }
 };
-wt.elementStyles = [], wt.shadowRootOptions = { mode: "open" }, wt[Mt("elementProperties")] = /* @__PURE__ */ new Map(), wt[Mt("finalized")] = /* @__PURE__ */ new Map(), Ms?.({ ReactiveElement: wt }), (te.reactiveElementVersions ??= []).push("2.1.2");
+wt.elementStyles = [], wt.shadowRootOptions = { mode: "open" }, wt[Pt("elementProperties")] = /* @__PURE__ */ new Map(), wt[Pt("finalized")] = /* @__PURE__ */ new Map(), Ms?.({ ReactiveElement: wt }), (ee.reactiveElementVersions ??= []).push("2.1.2");
 /**
  * @license
  * Copyright 2017 Google LLC
  * SPDX-License-Identifier: BSD-3-Clause
  */
-const Ce = globalThis, Ge = (e) => e, Gt = Ce.trustedTypes, Ke = Gt ? Gt.createPolicy("lit-html", { createHTML: (e) => e }) : void 0, Gi = "$lit$", rt = `lit$${Math.random().toFixed(9).slice(2)}$`, Ki = "?" + rt, Ps = `<${Ki}>`, pt = document, Pt = () => pt.createComment(""), Rt = (e) => e === null || typeof e != "object" && typeof e != "function", Me = Array.isArray, Rs = (e) => Me(e) || typeof e?.[Symbol.iterator] == "function", se = `[ 	
-\f\r]`, Tt = /<(?:(!--|\/[^a-zA-Z])|(\/?[a-zA-Z][^>\s]*)|(\/?$))/g, Ye = /-->/g, Xe = />/g, at = RegExp(`>|${se}(?:([^\\s"'>=/]+)(${se}*=${se}*(?:[^ 	
+const Ce = globalThis, Ge = (e) => e, Kt = Ce.trustedTypes, Ke = Kt ? Kt.createPolicy("lit-html", { createHTML: (e) => e }) : void 0, Gi = "$lit$", rt = `lit$${Math.random().toFixed(9).slice(2)}$`, Ki = "?" + rt, Ps = `<${Ki}>`, pt = document, Rt = () => pt.createComment(""), zt = (e) => e === null || typeof e != "object" && typeof e != "function", Me = Array.isArray, Rs = (e) => Me(e) || typeof e?.[Symbol.iterator] == "function", oe = `[ 	
+\f\r]`, Tt = /<(?:(!--|\/[^a-zA-Z])|(\/?[a-zA-Z][^>\s]*)|(\/?$))/g, Ye = /-->/g, Xe = />/g, at = RegExp(`>|${oe}(?:([^\\s"'>=/]+)(${oe}*=${oe}*(?:[^ 	
 \f\r"'\`<>=]|("|')|))|$)`, "g"), Ze = /'/g, Je = /"/g, Yi = /^(?:script|style|textarea|title)$/i, zs = (e) => (t, ...i) => ({ _$litType$: e, strings: t, values: i }), u = zs(1), ut = Symbol.for("lit-noChange"), b = Symbol.for("lit-nothing"), Qe = /* @__PURE__ */ new WeakMap(), dt = pt.createTreeWalker(pt, 129);
 function Xi(e, t) {
   if (!Me(e) || !e.hasOwnProperty("raw")) throw Error("invalid template strings array");
@@ -281,13 +281,13 @@ const Ls = (e, t) => {
   }
   return [Xi(e, r + (e[i] || "<?>") + (t === 2 ? "</svg>" : t === 3 ? "</math>" : "")), s];
 };
-class zt {
+class Lt {
   constructor({ strings: t, _$litType$: i }, s) {
     let o;
     this.parts = [];
     let r = 0, a = 0;
     const n = t.length - 1, h = this.parts, [c, d] = Ls(t, i);
-    if (this.el = zt.createElement(c, s), dt.currentNode = this.el.content, i === 2 || i === 3) {
+    if (this.el = Lt.createElement(c, s), dt.currentNode = this.el.content, i === 2 || i === 3) {
       const l = this.el.content.firstChild;
       l.replaceWith(...l.childNodes);
     }
@@ -295,14 +295,14 @@ class zt {
       if (o.nodeType === 1) {
         if (o.hasAttributes()) for (const l of o.getAttributeNames()) if (l.endsWith(Gi)) {
           const _ = d[a++], v = o.getAttribute(l).split(rt), w = /([.?@])?(.*)/.exec(_);
-          h.push({ type: 1, index: r, name: w[2], strings: v, ctor: w[1] === "." ? Os : w[1] === "?" ? Is : w[1] === "@" ? Ds : ee }), o.removeAttribute(l);
+          h.push({ type: 1, index: r, name: w[2], strings: v, ctor: w[1] === "." ? Os : w[1] === "?" ? Is : w[1] === "@" ? Ds : ie }), o.removeAttribute(l);
         } else l.startsWith(rt) && (h.push({ type: 6, index: r }), o.removeAttribute(l));
         if (Yi.test(o.tagName)) {
           const l = o.textContent.split(rt), _ = l.length - 1;
           if (_ > 0) {
-            o.textContent = Gt ? Gt.emptyScript : "";
-            for (let v = 0; v < _; v++) o.append(l[v], Pt()), dt.nextNode(), h.push({ type: 2, index: ++r });
-            o.append(l[_], Pt());
+            o.textContent = Kt ? Kt.emptyScript : "";
+            for (let v = 0; v < _; v++) o.append(l[v], Rt()), dt.nextNode(), h.push({ type: 2, index: ++r });
+            o.append(l[_], Rt());
           }
         }
       } else if (o.nodeType === 8) if (o.data === Ki) h.push({ type: 2, index: r });
@@ -318,11 +318,11 @@ class zt {
     return s.innerHTML = t, s;
   }
 }
-function kt(e, t, i = e, s) {
+function xt(e, t, i = e, s) {
   if (t === ut) return t;
   let o = s !== void 0 ? i._$Co?.[s] : i._$Cl;
-  const r = Rt(t) ? void 0 : t._$litDirective$;
-  return o?.constructor !== r && (o?._$AO?.(!1), r === void 0 ? o = void 0 : (o = new r(e), o._$AT(e, i, s)), s !== void 0 ? (i._$Co ??= [])[s] = o : i._$Cl = o), o !== void 0 && (t = kt(e, o._$AS(e, t.values), o, s)), t;
+  const r = zt(t) ? void 0 : t._$litDirective$;
+  return o?.constructor !== r && (o?._$AO?.(!1), r === void 0 ? o = void 0 : (o = new r(e), o._$AT(e, i, s)), s !== void 0 ? (i._$Co ??= [])[s] = o : i._$Cl = o), o !== void 0 && (t = xt(e, o._$AS(e, t.values), o, s)), t;
 }
 class Fs {
   constructor(t, i) {
@@ -371,7 +371,7 @@ class St {
     return this._$AB;
   }
   _$AI(t, i = this) {
-    t = kt(this, t, i), Rt(t) ? t === b || t == null || t === "" ? (this._$AH !== b && this._$AR(), this._$AH = b) : t !== this._$AH && t !== ut && this._(t) : t._$litType$ !== void 0 ? this.$(t) : t.nodeType !== void 0 ? this.T(t) : Rs(t) ? this.k(t) : this._(t);
+    t = xt(this, t, i), zt(t) ? t === b || t == null || t === "" ? (this._$AH !== b && this._$AR(), this._$AH = b) : t !== this._$AH && t !== ut && this._(t) : t._$litType$ !== void 0 ? this.$(t) : t.nodeType !== void 0 ? this.T(t) : Rs(t) ? this.k(t) : this._(t);
   }
   O(t) {
     return this._$AA.parentNode.insertBefore(t, this._$AB);
@@ -380,10 +380,10 @@ class St {
     this._$AH !== t && (this._$AR(), this._$AH = this.O(t));
   }
   _(t) {
-    this._$AH !== b && Rt(this._$AH) ? this._$AA.nextSibling.data = t : this.T(pt.createTextNode(t)), this._$AH = t;
+    this._$AH !== b && zt(this._$AH) ? this._$AA.nextSibling.data = t : this.T(pt.createTextNode(t)), this._$AH = t;
   }
   $(t) {
-    const { values: i, _$litType$: s } = t, o = typeof s == "number" ? this._$AC(t) : (s.el === void 0 && (s.el = zt.createElement(Xi(s.h, s.h[0]), this.options)), s);
+    const { values: i, _$litType$: s } = t, o = typeof s == "number" ? this._$AC(t) : (s.el === void 0 && (s.el = Lt.createElement(Xi(s.h, s.h[0]), this.options)), s);
     if (this._$AH?._$AD === o) this._$AH.p(i);
     else {
       const r = new Fs(o, this), a = r.u(this.options);
@@ -392,13 +392,13 @@ class St {
   }
   _$AC(t) {
     let i = Qe.get(t.strings);
-    return i === void 0 && Qe.set(t.strings, i = new zt(t)), i;
+    return i === void 0 && Qe.set(t.strings, i = new Lt(t)), i;
   }
   k(t) {
     Me(this._$AH) || (this._$AH = [], this._$AR());
     const i = this._$AH;
     let s, o = 0;
-    for (const r of t) o === i.length ? i.push(s = new St(this.O(Pt()), this.O(Pt()), this, this.options)) : s = i[o], s._$AI(r), o++;
+    for (const r of t) o === i.length ? i.push(s = new St(this.O(Rt()), this.O(Rt()), this, this.options)) : s = i[o], s._$AI(r), o++;
     o < i.length && (this._$AR(s && s._$AB.nextSibling, o), i.length = o);
   }
   _$AR(t = this._$AA.nextSibling, i) {
@@ -411,7 +411,7 @@ class St {
     this._$AM === void 0 && (this._$Cv = t, this._$AP?.(t));
   }
 }
-class ee {
+class ie {
   get tagName() {
     return this.element.tagName;
   }
@@ -424,11 +424,11 @@ class ee {
   _$AI(t, i = this, s, o) {
     const r = this.strings;
     let a = !1;
-    if (r === void 0) t = kt(this, t, i, 0), a = !Rt(t) || t !== this._$AH && t !== ut, a && (this._$AH = t);
+    if (r === void 0) t = xt(this, t, i, 0), a = !zt(t) || t !== this._$AH && t !== ut, a && (this._$AH = t);
     else {
       const n = t;
       let h, c;
-      for (t = r[0], h = 0; h < r.length - 1; h++) c = kt(this, n[s + h], i, h), c === ut && (c = this._$AH[h]), a ||= !Rt(c) || c !== this._$AH[h], c === b ? t = b : t !== b && (t += (c ?? "") + r[h + 1]), this._$AH[h] = c;
+      for (t = r[0], h = 0; h < r.length - 1; h++) c = xt(this, n[s + h], i, h), c === ut && (c = this._$AH[h]), a ||= !zt(c) || c !== this._$AH[h], c === b ? t = b : t !== b && (t += (c ?? "") + r[h + 1]), this._$AH[h] = c;
     }
     a && !o && this.j(t);
   }
@@ -436,7 +436,7 @@ class ee {
     t === b ? this.element.removeAttribute(this.name) : this.element.setAttribute(this.name, t ?? "");
   }
 }
-class Os extends ee {
+class Os extends ie {
   constructor() {
     super(...arguments), this.type = 3;
   }
@@ -444,7 +444,7 @@ class Os extends ee {
     this.element[this.name] = t === b ? void 0 : t;
   }
 }
-class Is extends ee {
+class Is extends ie {
   constructor() {
     super(...arguments), this.type = 4;
   }
@@ -452,12 +452,12 @@ class Is extends ee {
     this.element.toggleAttribute(this.name, !!t && t !== b);
   }
 }
-class Ds extends ee {
+class Ds extends ie {
   constructor(t, i, s, o, r) {
     super(t, i, s, o, r), this.type = 5;
   }
   _$AI(t, i = this) {
-    if ((t = kt(this, t, i, 0) ?? b) === ut) return;
+    if ((t = xt(this, t, i, 0) ?? b) === ut) return;
     const s = this._$AH, o = t === b && s !== b || t.capture !== s.capture || t.once !== s.once || t.passive !== s.passive, r = t !== b && (s === b || o);
     o && this.element.removeEventListener(this.name, this, s), r && this.element.addEventListener(this.name, this, t), this._$AH = t;
   }
@@ -473,17 +473,17 @@ class Bs {
     return this._$AM._$AU;
   }
   _$AI(t) {
-    kt(this, t);
+    xt(this, t);
   }
 }
 const Us = { I: St }, Ns = Ce.litHtmlPolyfillSupport;
-Ns?.(zt, St), (Ce.litHtmlVersions ??= []).push("3.3.3");
+Ns?.(Lt, St), (Ce.litHtmlVersions ??= []).push("3.3.3");
 const Zi = (e, t, i) => {
   const s = i?.renderBefore ?? t;
   let o = s._$litPart$;
   if (o === void 0) {
     const r = i?.renderBefore ?? null;
-    s._$litPart$ = o = new St(t.insertBefore(Pt(), r), r, void 0, i ?? {});
+    s._$litPart$ = o = new St(t.insertBefore(Rt(), r), r, void 0, i ?? {});
   }
   return o._$AI(e), o;
 };
@@ -534,7 +534,7 @@ const mt = (e) => (t, i) => {
  * Copyright 2017 Google LLC
  * SPDX-License-Identifier: BSD-3-Clause
  */
-const Vs = { attribute: !0, type: String, converter: jt, reflect: !1, hasChanged: Ae }, Ws = (e = Vs, t, i) => {
+const Vs = { attribute: !0, type: String, converter: Gt, reflect: !1, hasChanged: Ae }, Ws = (e = Vs, t, i) => {
   const { kind: s, metadata: o } = i;
   let r = globalThis.litPropertyMetadata.get(o);
   if (r === void 0 && globalThis.litPropertyMetadata.set(o, r = /* @__PURE__ */ new Map()), s === "setter" && ((e = Object.create(e)).wrapped = !0), r.set(i.name, e), s === "accessor") {
@@ -646,7 +646,7 @@ const { I: Ks } = Us, ti = (e) => e, ei = (e, t) => e?._$litType$ !== void 0, Ys
     }
   }
   return i;
-}, nt = (e, t, i = e) => (e._$AI(t, i), e), Xs = {}, Kt = (e, t = Xs) => e._$AH = t, ve = (e) => e._$AH, oe = (e) => {
+}, nt = (e, t, i = e) => (e._$AI(t, i), e), Xs = {}, Yt = (e, t = Xs) => e._$AH = t, ge = (e) => e._$AH, re = (e) => {
   e._$AR(), e._$AA.remove();
 }, Zs = (e) => {
   e._$AR();
@@ -666,20 +666,20 @@ const si = (e) => Ys(e) ? e._$litType$.h : e.strings, Js = Re(class extends ze {
   update(e, [t]) {
     const i = ei(this.it) ? si(this.it) : null, s = ei(t) ? si(t) : null;
     if (i !== null && (s === null || i !== s)) {
-      const o = ve(e).pop();
+      const o = ge(e).pop();
       let r = this.et.get(i);
       if (r === void 0) {
         const a = document.createDocumentFragment();
         r = Zi(b, a), r.setConnected(!1), this.et.set(i, r);
       }
-      Kt(r, [o]), ht(r, void 0, o);
+      Yt(r, [o]), ht(r, void 0, o);
     }
     if (s !== null) {
       if (i === null || i !== s) {
         const o = this.et.get(s);
         if (o !== void 0) {
-          const r = ve(o).pop();
-          Zs(e), ht(e, void 0, r), Kt(e, [r]);
+          const r = ge(o).pop();
+          Zs(e), ht(e, void 0, r), Yt(e, [r]);
         }
       }
       this.it = t;
@@ -719,7 +719,7 @@ function so(e, t, i, s) {
   const r = [];
   return r.push(`width=${Math.round(s.width)}`), s?.height && r.push(`height=${Math.round(s.height)}`), r.length && (o += `?${r.join("&")}`), o;
 }
-async function Yt(e, t, i = 300) {
+async function Xt(e, t, i = 300) {
   try {
     return (await e.callWS({
       type: "auth/sign_path",
@@ -775,21 +775,21 @@ async function ts(e) {
   } catch {
   }
 }
-const es = 1e3, $t = 60 * es, ro = 60 * $t, ge = 4 * $t, is = 60 * $t, q = (() => {
-  const t = Math.pow(is / ge, 0.034482758620689655);
-  return Array.from({ length: 30 }, (i, s) => Math.round(ge * Math.pow(t, s)));
-})(), ie = 0.15, ao = 0.179;
+const es = 1e3, $t = 60 * es, ro = 60 * $t, be = 4 * $t, is = 60 * $t, q = (() => {
+  const t = Math.pow(is / be, 0.034482758620689655);
+  return Array.from({ length: 30 }, (i, s) => Math.round(be * Math.pow(t, s)));
+})(), se = 0.15, ao = 0.179;
 function L(e) {
   return e.end - e.start;
 }
 function no(e) {
-  return Math.min(is, Math.max(ge, e));
+  return Math.min(is, Math.max(be, e));
 }
-function A(e, t = ie) {
+function A(e, t = se) {
   return e.end - L(e) * t;
 }
 const ho = $t, lo = 6 * ro;
-function j(e, t, i = ie) {
+function j(e, t, i = se) {
   const s = Math.min(lo, Math.max(ho, t)), o = e + s * i;
   return { start: o - s, end: o };
 }
@@ -853,8 +853,8 @@ function ss(e, t) {
   for (const i of e) if (t >= i.start && t <= i.end) return !0;
   return !1;
 }
-const fo = 2e3, be = 3e3;
-let _t = null, it = [], re = !1, At = null;
+const fo = 2e3, we = 3e3;
+let _t = null, it = [], ae = !1, At = null;
 const ci = /* @__PURE__ */ new Set();
 function ot() {
   return _t != null;
@@ -864,14 +864,14 @@ function mo() {
     return yt || (yt = os()), yt;
 }
 function P(e, t = {}) {
-  _t && (it.push({ t: Date.now(), ev: e, ...t }), it.length > be && it.splice(0, it.length - be));
+  _t && (it.push({ t: Date.now(), ev: e, ...t }), it.length > we && it.splice(0, it.length - we));
 }
 function vo(e) {
   const t = !_t;
-  _t = e, t && (At = bo(), P("page", { path: location.pathname + location.hash, visible: document.visibilityState }), window.setInterval(() => void ae(), fo), document.addEventListener("visibilitychange", () => {
-    P("page:visibility", { state: document.visibilityState }), document.visibilityState === "hidden" && ae();
+  _t = e, t && (At = bo(), P("page", { path: location.pathname + location.hash, visible: document.visibilityState }), window.setInterval(() => void ne(), fo), document.addEventListener("visibilitychange", () => {
+    P("page:visibility", { state: document.visibilityState }), document.visibilityState === "hidden" && ne();
   }), window.addEventListener("pagehide", () => {
-    P("page:hide"), ae();
+    P("page:hide"), ne();
   }));
 }
 function go(e, t, i, s) {
@@ -922,10 +922,10 @@ function bo() {
   };
 }
 let yt = "";
-async function ae() {
+async function ne() {
   const e = _t?.();
-  if (re || !e || !it.length) return;
-  re = !0;
+  if (ae || !e || !it.length) return;
+  ae = !0;
   const t = it;
   it = [], yt || (yt = os());
   const i = { client: yt, sent: Date.now(), events: t };
@@ -942,12 +942,12 @@ async function ae() {
       if (!s.ok) throw new Error(`HTTP ${s.status}`);
     }
   } catch {
-    it = [...t, ...it].slice(-be), i.device && (At = i.device);
+    it = [...t, ...it].slice(-we), i.device && (At = i.device);
   } finally {
-    re = !1;
+    ae = !1;
   }
 }
-const wo = 50, yo = "/api/protect_talk/ws", di = 1e4, xo = `
+const wo = 50, yo = "/api/protect_talk/ws", di = 1e4, ko = `
 class UpcTalk extends AudioWorkletProcessor {
   constructor() {
     super();
@@ -973,7 +973,7 @@ class UpcTalk extends AudioWorkletProcessor {
 }
 registerProcessor('upc-talk', UpcTalk);
 `;
-function ko(e, t) {
+function xo(e, t) {
   const i = e?.entities, s = i?.[t]?.device_id;
   if (!i || !s) return !1;
   for (const o in i) {
@@ -1029,7 +1029,7 @@ class So {
         });
       }
       if (this._ended) throw new Error("stopped");
-      const o = URL.createObjectURL(new Blob([xo], { type: "application/javascript" }));
+      const o = URL.createObjectURL(new Blob([ko], { type: "application/javascript" }));
       try {
         await i.audioWorklet.addModule(o);
       } finally {
@@ -1090,7 +1090,7 @@ class So {
     }), this._ctx = void 0;
   }
   async _open() {
-    const t = await Yt(this._hass, yo, 30), i = this._hass.auth?.data?.hassUrl || window.location.origin, s = new URL(t, i);
+    const t = await Xt(this._hass, yo, 30), i = this._hass.auth?.data?.hassUrl || window.location.origin, s = new URL(t, i);
     s.protocol = s.protocol === "https:" ? "wss:" : "ws:";
     const o = new WebSocket(s.toString());
     return o.binaryType = "arraybuffer", this._ws = o, await new Promise((r, a) => {
@@ -1203,7 +1203,7 @@ class as {
       const s = t.camera ?? this._cameraId, o = so(this._nvrId, s, t.start, { width: 320 }), r = new AbortController();
       this._controllers.add(r);
       const a = setTimeout(() => r.abort(), Eo);
-      Yt(this._hass, o, 600).then((n) => fetch(n, { signal: r.signal })).then((n) => n.ok ? n.blob() : Promise.reject(new Error(`HTTP ${n.status}`))).then((n) => {
+      Xt(this._hass, o, 600).then((n) => fetch(n, { signal: r.signal })).then((n) => n.ok ? n.blob() : Promise.reject(new Error(`HTTP ${n.status}`))).then((n) => {
         this._store(i, URL.createObjectURL(n)), this._failed.delete(i);
       }).catch(() => {
         this._failed.set(i, Date.now());
@@ -1219,7 +1219,7 @@ function Wt(e) {
   let i = _i.get(t);
   return i || (i = new Intl.DateTimeFormat(void 0, e), _i.set(t, i)), i;
 }
-function xt(e, t) {
+function kt(e, t) {
   return Wt(t).format(new Date(e));
 }
 class Ao {
@@ -1270,7 +1270,7 @@ const fi = (e, t, i) => {
     return this.dt(e, t, i).values;
   }
   update(e, [t, i, s]) {
-    const o = ve(e), { values: r, keys: a } = this.dt(t, i, s);
+    const o = ge(e), { values: r, keys: a } = this.dt(t, i, s);
     if (!Array.isArray(o)) return this.ut = a, r;
     const n = this.ut ??= [], h = [];
     let c, d, l = 0, _ = o.length - 1, v = 0, w = r.length - 1;
@@ -1287,29 +1287,29 @@ const fi = (e, t, i) => {
         nt(O, r[v]), h[v] = O;
       } else h[v] = nt(z, r[v]), ht(e, o[l], z), o[T] = null;
       v++;
-    } else oe(o[_]), _--;
-    else oe(o[l]), l++;
+    } else re(o[_]), _--;
+    else re(o[l]), l++;
     for (; v <= w; ) {
       const T = ht(e, h[w + 1]);
       nt(T, r[v]), h[v++] = T;
     }
     for (; l <= _; ) {
       const T = o[l++];
-      T !== null && oe(T);
+      T !== null && re(T);
     }
-    return this.ut = a, Kt(e, h), ut;
+    return this.ut = a, Yt(e, h), ut;
   }
 });
-var Co = Object.defineProperty, Mo = Object.getOwnPropertyDescriptor, k = (e, t, i, s) => {
+var Co = Object.defineProperty, Mo = Object.getOwnPropertyDescriptor, x = (e, t, i, s) => {
   for (var o = s > 1 ? void 0 : s ? Mo(t, i) : t, r = e.length - 1, a; r >= 0; r--)
     (a = e[r]) && (o = (s ? a(t, i, o) : a(o)) || o);
   return s && o && Co(t, i, o), o;
 };
-const Po = 62, Ro = 80, mi = 86, vi = 98, lt = 104, zo = 2, Lo = 6, Fo = 8, Oo = 8, ne = 20, Io = 12, Do = 8, Bo = 400, Ct = 16, Uo = 180, No = 400, he = 5, Ho = 24, Vo = 5e3, Wo = 80, qo = 0.325, jo = 20, gi = 4e3, Go = 120, bi = 4, Ko = 3, wi = 48, Ot = 520;
-function le(e) {
+const Po = 62, Ro = 80, mi = 86, vi = 98, lt = 104, zo = 2, Lo = 6, Fo = 8, Oo = 8, he = 20, Io = 12, Do = 8, Bo = 400, Ct = 16, Uo = 180, No = 400, le = 5, Ho = 24, Vo = 5e3, Wo = 80, qo = 0.325, jo = 20, gi = 4e3, Go = 120, bi = 4, Ko = 3, wi = 48, It = 520;
+function ce(e) {
   return e.id ?? `${e.type}@${e.start}`;
 }
-function we() {
+function ye() {
   const e = (t) => {
     t.stopPropagation(), t.preventDefault();
   };
@@ -1327,9 +1327,9 @@ function Yo(e) {
   const t = $t, i = es;
   return e <= 5 * t ? { major: 1 * t, minor: 15 * i } : e <= 10 * t ? { major: 1 * t, minor: 30 * i } : e <= 20 * t ? { major: 2 * t, minor: 30 * i } : e <= 40 * t ? { major: 5 * t, minor: 1 * t } : e <= 80 * t ? { major: 10 * t, minor: 1 * t } : { major: 10 * t, minor: 1 * t };
 }
-let x = class extends Z {
+let k = class extends Z {
   constructor() {
-    super(...arguments), this.bands = [], this.gaps = [], this.gapColor = "", this.now = Date.now(), this.nvrId = "", this.cameraId = "", this.fontSize = 11, this.fontColor = "", this.accentColor = "", this.tickColor = "", this.tickSize = 7, this.recordedColor = "", this.futureColor = "", this.thumbSize = 79, this.thumbSizeActive = 95, this.thumbVersion = 0, this.live = !1, this.livePaused = !1, this.indent = 0, this.pillIndent = 0, this.mirror = !1, this.zoomUi = !0, this.rotated = !1, this.liveArrow = !1, this.compact = !1, this.playheadFrac = ie, this.gutter = 0, this._zoomOpen = !1, this._dpr = 1, this._width = 0, this._height = 0, this._pillW = 0, this._setupTs = 0, this._frame = 0, this._evtAnchor = lt, this._hits = [], this._gapHits = [], this._animRaf = 0, this._pointers = /* @__PURE__ */ new Map(), this._dragStartY = 0, this._dragSlop = bi, this._moved = !1, this._gestureStarted = !1, this._gestureScrubbed = !1, this._velSamples = [], this._scrubOpen = !1, this._pillBig = !1, this._glideBig = !1, this._momentumRaf = 0, this._momentumV = 0, this._momentumLast = 0, this._seekRaf = 0, this._reachAnchor = -1, this._onLostCapture = (e) => {
+    super(...arguments), this.bands = [], this.gaps = [], this.gapColor = "", this.now = Date.now(), this.nvrId = "", this.cameraId = "", this.fontSize = 11, this.fontColor = "", this.accentColor = "", this.tickColor = "", this.tickSize = 7, this.recordedColor = "", this.futureColor = "", this.thumbSize = 79, this.thumbSizeActive = 95, this.thumbVersion = 0, this.live = !1, this.livePaused = !1, this.indent = 0, this.pillIndent = 0, this.mirror = !1, this.zoomUi = !0, this.rotated = !1, this.liveArrow = !1, this.compact = !1, this.playheadFrac = se, this.gutter = 0, this._zoomOpen = !1, this._dpr = 1, this._width = 0, this._height = 0, this._pillW = 0, this._setupTs = 0, this._frame = 0, this._evtAnchor = lt, this._hits = [], this._gapHits = [], this._animRaf = 0, this._pointers = /* @__PURE__ */ new Map(), this._dragStartY = 0, this._dragSlop = bi, this._moved = !1, this._gestureStarted = !1, this._gestureScrubbed = !1, this._velSamples = [], this._scrubOpen = !1, this._pillBig = !1, this._glideBig = !1, this._momentumRaf = 0, this._momentumV = 0, this._momentumLast = 0, this._seekRaf = 0, this._reachAnchor = -1, this._onLostCapture = (e) => {
       this._pointers.has(e.pointerId) && (this._pointers.delete(e.pointerId), !this._pointers.size && (this._dragStartDomain = void 0, this._scrubOpen && this._emitScrubEnd()));
     }, this._onPointerDown = (e) => {
       const t = this._scrubEl;
@@ -1431,7 +1431,7 @@ let x = class extends Z {
       this._hoverBand = void 0;
     }, this._zoomIn = () => this._zoomStep(-1), this._zoomOut = () => this._zoomStep(1), this._outsideZoomClose = (e) => {
       const t = this.renderRoot.querySelector(".zoom-panel");
-      t && e.composedPath().includes(t) || (e.preventDefault(), e.stopPropagation(), we(), this._closeZoom());
+      t && e.composedPath().includes(t) || (e.preventDefault(), e.stopPropagation(), ye(), this._closeZoom());
     }, this._openZoom = () => {
       this._zoomOpen || (this._zoomOpen = !0, this._emitZoomPanel(), window.addEventListener("pointerdown", this._outsideZoomClose, !0));
     }, this._zoomCloseToken = 0, this._zoomDragging = !1, this._onZoomSliderDown = (e) => {
@@ -1457,7 +1457,7 @@ let x = class extends Z {
    *  gesture behind it — a skip-button glide, or a wheel/trackpad scroll (which
    *  emits `scrub` without ever opening a session). Re-armable: each new wheel
    *  notch pushes the release back, so a long scroll stays big throughout. */
-  _holdPillBig(e = Ot) {
+  _holdPillBig(e = It) {
     this._glideBig = !0, this._syncPillBig(), clearTimeout(this._pillBigTimer), this._pillBigTimer = setTimeout(() => {
       this._pillBigTimer = void 0, this._glideBig = !1, this._syncPillBig();
     }, e);
@@ -1473,7 +1473,7 @@ let x = class extends Z {
     this._canvas && (this._setupTs = performance.now(), this._dpr = window.devicePixelRatio || 1, this._ro?.disconnect(), this._ro = new ResizeObserver(() => this._resize()), this._ro.observe(this._canvas), this._bindPointer(), this._resize(), requestAnimationFrame(() => requestAnimationFrame(() => this._resize())));
   }
   updated(e) {
-    if (x._redrawProps.some((t) => e.has(t)) && this._scheduleDraw(), this.mirror && this._width > 0 && this._width < Bo) {
+    if (k._redrawProps.some((t) => e.has(t)) && this._scheduleDraw(), this.mirror && this._width > 0 && this._width < Bo) {
       const t = this.renderRoot.querySelector(".live-pill")?.offsetWidth ?? 0;
       t && t !== this._pillW && (this._pillW = t, this.requestUpdate());
     } else
@@ -1482,7 +1482,7 @@ let x = class extends Z {
       const t = this.renderRoot.querySelector(".tl-foot > .live-pill"), i = t?.textContent?.trim() ? t.offsetWidth : 0;
       i && (this._reachAnchor = this._evtAnchor, this.dispatchEvent(
         new CustomEvent("timeline-reach", {
-          detail: { px: this._evtAnchor + ne + i },
+          detail: { px: this._evtAnchor + he + i },
           bubbles: !0,
           composed: !0
         })
@@ -1541,7 +1541,7 @@ let x = class extends Z {
     for (const i of t) {
       const s = i.getBoundingClientRect();
       if (e.clientX < s.left || e.clientX > s.right || e.clientY < s.top || e.clientY > s.bottom) continue;
-      const o = i.dataset.key, r = this._kept.find((a) => le(a.m) === o);
+      const o = i.dataset.key, r = this._kept.find((a) => ce(a.m) === o);
       if (r) return r;
     }
   }
@@ -1615,7 +1615,7 @@ let x = class extends Z {
     const t = A(this.domain, this.playheadFrac), i = Math.min(e, this.now);
     this._scrubOpen = !0, this._syncPillBig(), this.dispatchEvent(new CustomEvent("scrub-start", { bubbles: !0, composed: !0 }));
     const s = performance.now(), o = (r) => {
-      const a = Math.min(1, (r - s) / Ot), n = 1 - Math.pow(1 - a, 3);
+      const a = Math.min(1, (r - s) / It), n = 1 - Math.pow(1 - a, 3);
       if (this._applyDomain(j(t + (i - t) * n, L(this.domain), this.playheadFrac)), this._draw(), this.dispatchEvent(
         new CustomEvent("scrub", {
           detail: { time: Math.min(A(this.domain, this.playheadFrac), this.now) },
@@ -1686,8 +1686,8 @@ let x = class extends Z {
    *  (the 15s skip buttons), so the ruler scrolls to the new time the same way
    *  tapping an event thumbnail does instead of teleporting. Declined while a
    *  gesture owns the ruler: the finger, a glide or a seek must always win. */
-  glideDomain(e, t, i = Ot) {
-    this._scrubOpen || this._seekRaf || this._momentumRaf || (this._holdPillBig(i), this._animateFrom(e, t, Ot));
+  glideDomain(e, t, i = It) {
+    this._scrubOpen || this._seekRaf || this._momentumRaf || (this._holdPillBig(i), this._animateFrom(e, t, It));
   }
   _animateFrom(e, t, i = 170) {
     cancelAnimationFrame(this._animRaf);
@@ -1850,9 +1850,9 @@ let x = class extends Z {
     for (const B of this.bands) {
       let y = this._timeToY(B.end), S = this._timeToY(B.start);
       if (S < 0 || y > s) continue;
-      if (S - y < he) {
+      if (S - y < le) {
         const st = (y + S) / 2;
-        y = st - he / 2, S = st + he / 2;
+        y = st - le / 2, S = st + le / 2;
       }
       this._hits.push({ band: B, colX: d.trackX1, yTop: y, yBot: S }), t.fillStyle = n;
       const V = Math.min(H / 2, (S - y) / 2);
@@ -1872,7 +1872,7 @@ let x = class extends Z {
   // playhead pill. See data/fmt.ts for the measurements.
   // Revert: `return new Intl.DateTimeFormat(undefined, opts).format(new Date(t));`
   _fmt(e, t) {
-    return xt(e, t);
+    return kt(e, t);
   }
   render() {
     const e = this.accentColor || "var(--primary-color, #03a9f4)", t = Ie(this.accentColor, 0.58), i = this.gutter ? -(this.gutter / 2 + (this.compact ? 19 : 22)) : 8, s = this.live && !this.livePaused && this.domain && this.now - A(this.domain, this.playheadFrac) < Vo, o = !s && this.domain ? this._fmt(Math.min(A(this.domain, this.playheadFrac), this.now), {
@@ -1880,7 +1880,7 @@ let x = class extends Z {
       minute: "2-digit",
       second: "2-digit"
     }) : "", r = this._height > 0 && (s || !!o), a = `--upc-thumb-w:${this.thumbSize}px;--upc-thumb-w-lg:${this.thumbSizeActive}px;`, n = 1 - this._sliderValue / (q.length - 1), h = this._renderThumbs();
-    let c = this._evtAnchor + ne + (this._pillDodge() ? this.thumbSizeActive + Io : 0);
+    let c = this._evtAnchor + he + (this._pillDodge() ? this.thumbSizeActive + Io : 0);
     this.mirror && this._pillW > 0 && this._width > 0 && (c = Math.min(c, this._width - this._pillW - Do));
     const d = this.mirror && this.domain ? this._fmt(Math.min(A(this.domain, this.playheadFrac), this.now), {
       hour: "2-digit",
@@ -1890,7 +1890,7 @@ let x = class extends Z {
     return u`
       <div
         class="col"
-        style="--upc-accent:${e};${t ? `--upc-accent-deep:${t};` : ""}--upc-indent:${this.indent}px;--upc-pill-left:${this.pillIndent}px;--upc-evt-right:${this._evtAnchor}px;--upc-pill-right:${c}px;--upc-pill-base-right:${this._evtAnchor + ne}px;--upc-fab-right:${i}px;--upc-ph-y:${this._height * this.playheadFrac}px;${a}"
+        style="--upc-accent:${e};${t ? `--upc-accent-deep:${t};` : ""}--upc-indent:${this.indent}px;--upc-pill-left:${this.pillIndent}px;--upc-evt-right:${this._evtAnchor}px;--upc-pill-right:${c}px;--upc-pill-base-right:${this._evtAnchor + he}px;--upc-fab-right:${i}px;--upc-ph-y:${this._height * this.playheadFrac}px;${a}"
       >
         <div class="scrub">
           <canvas></canvas>
@@ -2045,7 +2045,7 @@ let x = class extends Z {
     });
     return Oe(
       d,
-      (l) => le(l.m),
+      (l) => ce(l.m),
       (l) => {
         const _ = l === h, v = this._hoverBand === l.m, w = this.loader?.get(l.m);
         return u`<div
@@ -2055,7 +2055,7 @@ let x = class extends Z {
           <span class="evt-line"></span>
           <div
             class="evt-wrap"
-            data-key=${le(l.m)}
+            data-key=${ce(l.m)}
             @mouseenter=${() => this._setHover(l.m)}
             @mouseleave=${this._clearHover}
           >
@@ -2066,7 +2066,7 @@ let x = class extends Z {
     );
   }
 };
-x.styles = ft`
+k.styles = ft`
     :host {
       display: block;
       height: 100%;
@@ -2680,7 +2680,7 @@ x.styles = ft`
       -webkit-tap-highlight-color: transparent;
     }
   `;
-x._redrawProps = [
+k._redrawProps = [
   "domain",
   "bands",
   "gaps",
@@ -2695,126 +2695,126 @@ x._redrawProps = [
   "futureColor",
   "indent"
 ];
-k([
+x([
   p({ attribute: !1 })
-], x.prototype, "domain", 2);
-k([
+], k.prototype, "domain", 2);
+x([
   p({ attribute: !1 })
-], x.prototype, "bands", 2);
-k([
+], k.prototype, "bands", 2);
+x([
   p({ attribute: !1 })
-], x.prototype, "gaps", 2);
-k([
+], k.prototype, "gaps", 2);
+x([
   p()
-], x.prototype, "gapColor", 2);
-k([
+], k.prototype, "gapColor", 2);
+x([
   p({ attribute: !1 })
-], x.prototype, "now", 2);
-k([
+], k.prototype, "now", 2);
+x([
   p({ attribute: !1 })
-], x.prototype, "hass", 2);
-k([
+], k.prototype, "hass", 2);
+x([
   p()
-], x.prototype, "nvrId", 2);
-k([
+], k.prototype, "nvrId", 2);
+x([
   p()
-], x.prototype, "cameraId", 2);
-k([
+], k.prototype, "cameraId", 2);
+x([
   p({ type: Number })
-], x.prototype, "fontSize", 2);
-k([
+], k.prototype, "fontSize", 2);
+x([
   p()
-], x.prototype, "fontColor", 2);
-k([
+], k.prototype, "fontColor", 2);
+x([
   p()
-], x.prototype, "accentColor", 2);
-k([
+], k.prototype, "accentColor", 2);
+x([
   p()
-], x.prototype, "tickColor", 2);
-k([
+], k.prototype, "tickColor", 2);
+x([
   p({ type: Number })
-], x.prototype, "tickSize", 2);
-k([
+], k.prototype, "tickSize", 2);
+x([
   p()
-], x.prototype, "recordedColor", 2);
-k([
+], k.prototype, "recordedColor", 2);
+x([
   p()
-], x.prototype, "futureColor", 2);
-k([
+], k.prototype, "futureColor", 2);
+x([
   p({ type: Number })
-], x.prototype, "thumbSize", 2);
-k([
+], k.prototype, "thumbSize", 2);
+x([
   p({ type: Number })
-], x.prototype, "thumbSizeActive", 2);
-k([
+], k.prototype, "thumbSizeActive", 2);
+x([
   p({ attribute: !1 })
-], x.prototype, "loader", 2);
-k([
+], k.prototype, "loader", 2);
+x([
   p({ type: Number })
-], x.prototype, "thumbVersion", 2);
-k([
+], k.prototype, "thumbVersion", 2);
+x([
   p({ type: Boolean })
-], x.prototype, "live", 2);
-k([
+], k.prototype, "live", 2);
+x([
   p({ type: Boolean })
-], x.prototype, "livePaused", 2);
-k([
+], k.prototype, "livePaused", 2);
+x([
   p({ type: Number })
-], x.prototype, "indent", 2);
-k([
+], k.prototype, "indent", 2);
+x([
   p({ type: Number })
-], x.prototype, "pillIndent", 2);
-k([
+], k.prototype, "pillIndent", 2);
+x([
   p({ type: Boolean, reflect: !0 })
-], x.prototype, "mirror", 2);
-k([
+], k.prototype, "mirror", 2);
+x([
   p({ type: Boolean })
-], x.prototype, "zoomUi", 2);
-k([
+], k.prototype, "zoomUi", 2);
+x([
   p({ type: Boolean })
-], x.prototype, "rotated", 2);
-k([
+], k.prototype, "rotated", 2);
+x([
   p({ type: Boolean })
-], x.prototype, "liveArrow", 2);
-k([
+], k.prototype, "liveArrow", 2);
+x([
   p({ type: Boolean, reflect: !0 })
-], x.prototype, "compact", 2);
-k([
+], k.prototype, "compact", 2);
+x([
   p({ type: Number })
-], x.prototype, "playheadFrac", 2);
-k([
+], k.prototype, "playheadFrac", 2);
+x([
   p({ type: Number })
-], x.prototype, "gutter", 2);
-k([
+], k.prototype, "gutter", 2);
+x([
   m()
-], x.prototype, "_hoverBand", 2);
-k([
+], k.prototype, "_hoverBand", 2);
+x([
   m()
-], x.prototype, "_hoverGap", 2);
-k([
+], k.prototype, "_hoverGap", 2);
+x([
   m()
-], x.prototype, "_zoomOpen", 2);
-k([
+], k.prototype, "_zoomOpen", 2);
+x([
   tt("canvas")
-], x.prototype, "_canvas", 2);
-k([
+], k.prototype, "_canvas", 2);
+x([
   tt(".scrub")
-], x.prototype, "_scrubEl", 2);
-k([
+], k.prototype, "_scrubEl", 2);
+x([
   m()
-], x.prototype, "_pillBig", 2);
-k([
+], k.prototype, "_pillBig", 2);
+x([
   m()
-], x.prototype, "_zoomDragging", 2);
-x = k([
+], k.prototype, "_zoomDragging", 2);
+k = x([
   mt("upc-scrubber-timeline")
-], x);
+], k);
 /**
  * @license
  * Copyright 2021 Google LLC
  * SPDX-License-Identifier: BSD-3-Clause
  */
-const It = Re(class extends ze {
+const Mt = Re(class extends ze {
   constructor() {
     super(...arguments), this.key = b;
   }
@@ -2822,7 +2822,7 @@ const It = Re(class extends ze {
     return this.key = e, t;
   }
   update(e, [t, i]) {
-    return t !== this.key && (Kt(e), this.key = t), i;
+    return t !== this.key && (Yt(e), this.key = t), i;
   }
 });
 function ns(e, t, i) {
@@ -2841,7 +2841,7 @@ function Zo(e, t) {
   const r = Math.floor(o / 24);
   return r === 1 ? "1 day ago" : `${r} days ago`;
 }
-const De = typeof navigator < "u" && /AppleWebKit/.test(navigator.userAgent) && !/Chrome|Chromium|CriOS|Edg|Android/.test(navigator.userAgent), U = 500, Lt = 240;
+const De = typeof navigator < "u" && /AppleWebKit/.test(navigator.userAgent) && !/Chrome|Chromium|CriOS|Edg|Android/.test(navigator.userAgent), U = 500, Ft = 240;
 function hs(e, t = 0.45) {
   const i = 2 * Math.PI / t, s = [], o = 24;
   for (let r = 0; r <= o; r++) {
@@ -2850,12 +2850,12 @@ function hs(e, t = 0.45) {
   }
   return `linear(${s.join(", ")})`;
 }
-const ye = hs(U), ls = "cubic-bezier(0.25, 0.8, 0.3, 1)";
+const ke = hs(U), ls = "cubic-bezier(0.25, 0.8, 0.3, 1)";
 let xe;
 function X() {
-  return xe ??= typeof CSS < "u" && CSS.supports?.("animation-timing-function", ye) === !0, xe ? ye : ls;
+  return xe ??= typeof CSS < "u" && CSS.supports?.("animation-timing-function", ke) === !0, xe ? ke : ls;
 }
-const Xt = 460, Zt = 300;
+const Zt = 460, Jt = 300;
 function Jo(e, t, i) {
   const s = 2 * Math.PI / t, o = s * Math.sqrt(1 - i * i), r = [], a = 40;
   for (let n = 0; n <= a; n++) {
@@ -2864,17 +2864,17 @@ function Jo(e, t, i) {
   }
   return `linear(${r.join(", ")})`;
 }
-const Qo = Jo(Xt, 0.36, 0.75), tr = hs(Zt, 0.27), er = 0.6;
+const Qo = Jo(Zt, 0.36, 0.75), tr = hs(Jt, 0.27), er = 0.6;
 function ir(e, t, i, s, o) {
-  const r = xe ?? X() === ye, a = { transformOrigin: "0 0", transform: ds(t, i, s) }, n = { transformOrigin: "0 0", transform: "none" };
-  return o ? (e.animate([{ opacity: 0 }, { opacity: 1, offset: 0.2 }, { opacity: 1 }], { duration: Xt }), e.animate([a, n], {
-    duration: Xt,
+  const r = xe ?? X() === ke, a = { transformOrigin: "0 0", transform: ds(t, i, s) }, n = { transformOrigin: "0 0", transform: "none" };
+  return o ? (e.animate([{ opacity: 0 }, { opacity: 1, offset: 0.2 }, { opacity: 1 }], { duration: Zt }), e.animate([a, n], {
+    duration: Zt,
     easing: r ? Qo : "cubic-bezier(0.34, 1.3, 0.64, 1)"
   })) : (e.animate([{ opacity: 1 }, { opacity: 1, offset: 0.1 }, { opacity: 0, offset: er }, { opacity: 0 }], {
-    duration: Zt,
+    duration: Jt,
     fill: "forwards"
   }), e.animate([n, a], {
-    duration: Zt,
+    duration: Jt,
     easing: r ? tr : ls,
     fill: "forwards"
   }));
@@ -2897,7 +2897,7 @@ function cs(e, t) {
   const s = t.getBoundingClientRect();
   return i.top >= s.top - 1 && i.bottom <= s.bottom + 1 && i.left >= s.left - 1 && i.right <= s.right + 1;
 }
-function xi(e, t) {
+function ki(e, t) {
   const i = Math.max(e.x, t.x), s = Math.max(e.y, t.y), o = Math.min(e.x + e.w, t.x + t.w), r = Math.min(e.y + e.h, t.y + t.h);
   return o - i < 1 || r - s < 1 ? null : { x: i, y: s, w: o - i, h: r - s };
 }
@@ -2914,7 +2914,7 @@ function ds(e, t, i) {
   const s = Math.min(e.w / Math.max(1, i.w), e.h / Math.max(1, i.h)), o = e.x + e.w / 2 - t.x - s * (i.x + i.w / 2), r = e.y + e.h / 2 - t.y - s * (i.y + i.h / 2);
   return `translate(${o}px, ${r}px) scale(${s})`;
 }
-function ke(e, t, i, s, o = {}) {
+function Se(e, t, i, s, o = {}) {
   const r = [
     { transformOrigin: "0 0", transform: ds(t, i, s) },
     { transformOrigin: "0 0", transform: "none" }
@@ -2931,7 +2931,7 @@ function rr(e, t, i, s) {
     { transformOrigin: "50% 50%", transform: `translate(0px, 0px) rotate(${s}deg) scale(1)` }
   ];
 }
-function ki(e, t, i, s, o = {}) {
+function xi(e, t, i, s, o = {}) {
   const r = rr(e, t, i, s);
   return o.out && r.reverse(), e.animate(
     o.out ? [{ opacity: 1 }, { opacity: 1, offset: 0.6 }, { opacity: 0 }] : [{ opacity: 0 }, { opacity: 1, offset: 0.3 }, { opacity: 1 }],
@@ -2942,7 +2942,7 @@ function ar(e, t, i, s) {
   const o = "left" in e ? e.left : e.x, r = "top" in e ? e.top : e.y, a = "width" in e ? e.width : e.w, n = "height" in e ? e.height : e.h, h = t.left + t.width / 2, c = t.top + t.height / 2;
   return { x: i / 2 + (r - c), y: s / 2 - (o + a - h), w: n, h: a };
 }
-function Dt(e, t, i = Lt, s = 0) {
+function Dt(e, t, i = Ft, s = 0) {
   return e.animate([{ opacity: t ? 0 : 1 }, { opacity: t ? 1 : 0 }], {
     duration: i,
     delay: s,
@@ -3054,14 +3054,14 @@ let C = class extends Z {
   // ROW, so a strip re-render used to build dozens. Revert: inline
   // `new Intl.DateTimeFormat(undefined, {...}).format(new Date(t))`.
   _fmtTime(e) {
-    return xt(e, {
+    return kt(e, {
       hour: "numeric",
       minute: "2-digit"
     });
   }
   /* Day-divider helpers — same formats as the timeline view's events list. */
   _fmtDay(e) {
-    return xt(e, {
+    return kt(e, {
       weekday: "short",
       month: "short",
       day: "numeric"
@@ -3073,7 +3073,7 @@ let C = class extends Z {
   }
   /* Expanded-grid item texts: long time (matches the collapsed list) + duration. */
   _fmtTimeLong(e) {
-    return xt(e, {
+    return kt(e, {
       hour: "2-digit",
       minute: "2-digit",
       second: "2-digit"
@@ -3577,14 +3577,14 @@ let R = class extends Z {
   // PERF-SCRUB-2026-08-03: memoised formatters — one per rendered row before.
   // Revert: inline `new Intl.DateTimeFormat(undefined, {...}).format(new Date(t))`.
   _fmtTime(e) {
-    return xt(e, {
+    return kt(e, {
       hour: "2-digit",
       minute: "2-digit",
       second: "2-digit"
     });
   }
   _fmtDay(e) {
-    return xt(e, {
+    return kt(e, {
       weekday: "short",
       month: "short",
       day: "numeric"
@@ -3870,7 +3870,7 @@ I([
 R = I([
   mt("upc-events-list")
 ], R);
-function Jt(e) {
+function Qt(e) {
   try {
     e.pause();
   } catch {
@@ -3885,12 +3885,12 @@ function Jt(e) {
   } catch {
   }
 }
-function Se(e) {
+function qt(e) {
   if (!e) return;
-  e instanceof HTMLVideoElement && Jt(e);
+  e instanceof HTMLVideoElement && Qt(e);
   const t = (i) => {
     for (const s of Array.from(i.querySelectorAll("*")))
-      s instanceof HTMLVideoElement && Jt(s), s.shadowRoot && t(s.shadowRoot);
+      s instanceof HTMLVideoElement && Qt(s), s.shadowRoot && t(s.shadowRoot);
   };
   t(e), "shadowRoot" in e && e.shadowRoot && t(e.shadowRoot);
 }
@@ -3899,7 +3899,7 @@ var pr = Object.defineProperty, ur = Object.getOwnPropertyDescriptor, J = (e, t,
     (a = e[r]) && (o = (s ? a(t, i, o) : a(o)) || o);
   return s && o && pr(t, i, o), o;
 };
-const ce = 800, _r = 4e3, vt = /* @__PURE__ */ new Set(), fr = 200;
+const de = 800, _r = 4e3, vt = /* @__PURE__ */ new Set(), fr = 200;
 function ps(e, t) {
   for (const i of Array.from(e.querySelectorAll("*")))
     if (i instanceof HTMLVideoElement && i.readyState >= 2 && i.videoWidth > 0 || i instanceof HTMLVideoElement && i.poster && t?.has(i.poster) || i instanceof HTMLImageElement && i.complete && i.naturalWidth > 0 || i.shadowRoot && ps(i.shadowRoot, t)) return !0;
@@ -3935,7 +3935,7 @@ let K = class extends Z {
     }
     this._visibilityObserver = new IntersectionObserver((e) => {
       const t = e[e.length - 1].isIntersecting;
-      t !== this._visible && (t || Se(this.renderRoot), this._visible = t);
+      t !== this._visible && (t || qt(this.renderRoot), this._visible = t);
     }), this._visibilityObserver.observe(this);
     try {
       this._posterObserver = new PerformanceObserver((e) => {
@@ -3948,7 +3948,12 @@ let K = class extends Z {
     }
   }
   disconnectedCallback() {
-    super.disconnectedCallback(), clearTimeout(this._frameTimer), this._frameTimer = void 0, this._visibilityObserver?.disconnect(), this._visibilityObserver = void 0, this._posterObserver?.disconnect(), this._posterObserver = void 0, Se(this.renderRoot);
+    super.disconnectedCallback(), clearTimeout(this._frameTimer), this._frameTimer = void 0, this._visibilityObserver?.disconnect(), this._visibilityObserver = void 0, this._posterObserver?.disconnect(), this._posterObserver = void 0, qt(this.renderRoot);
+  }
+  /** A layout change renders a NEW grid (keyed in render()): release the old
+   *  tiles' decoders before they are rendered out (see disconnectedCallback). */
+  willUpdate(e) {
+    this.hasUpdated && (e.has("columns") || e.has("scrollMode") || e.has("stacked")) && qt(this.renderRoot);
   }
   updated() {
     this._watchFrames();
@@ -3984,11 +3989,14 @@ let K = class extends Z {
     const e = this.stacked ? 1 : this.columns || Math.max(1, this.entries.length), t = [];
     for (let i = 0; i < this.entries.length; i += e)
       t.push(this.entries.slice(i, i + e));
-    return u`
-      <div class="grid" style="--upc-grid-aspect:${this.aspect}">
-        ${t.map((i) => u`<div class="row">${i.map((s) => this._renderTile(s))}</div>`)}
-      </div>
-    `;
+    return Mt(
+      `${e}:${this.scrollMode}:${this.stacked}`,
+      u`
+        <div class="grid" style="--upc-grid-aspect:${this.aspect}">
+          ${t.map((i) => u`<div class="row">${i.map((s) => this._renderTile(s))}</div>`)}
+        </div>
+      `
+    );
   }
 };
 K.styles = ft`
@@ -4054,7 +4062,7 @@ K.styles = ft`
          _watchFrames): black cards and names popping up first read as a
          flash. */
       opacity: 0;
-      transition: opacity ${ce}ms ease;
+      transition: opacity ${de}ms ease;
     }
     :host([stacked]) .tile.ready {
       opacity: 1;
@@ -4077,7 +4085,7 @@ K.styles = ft`
       pointer-events: none; /* controls are off; the tile itself is the tap target */
       /* Shown once it has a picture, slowly (see _watchFrames). */
       opacity: 0;
-      transition: opacity ${ce}ms ease;
+      transition: opacity ${de}ms ease;
     }
     ha-camera-stream.live,
     :host([stacked]) ha-camera-stream {
@@ -4107,7 +4115,7 @@ K.styles = ft`
       z-index: 1;
       /* ...with the picture it is for. */
       opacity: 0;
-      transition: opacity ${ce}ms ease;
+      transition: opacity ${de}ms ease;
     }
     .tile:has(ha-camera-stream.live)::after {
       opacity: 1;
@@ -4180,7 +4188,7 @@ K = J([
 function mr(e, t, i, s) {
   return i || t === "muted" ? !1 : e === "auto" || t === "unmuted";
 }
-const $i = 6e4, vr = 1e4, gr = 5e3, br = 5e3, wr = 8e3, yr = 15e3, xr = 400, kr = 15, Sr = 25 * 6e4, $r = 2 * 6e4, Tr = 5 * 6e4, Er = 16, Ar = 6, Cr = 2;
+const $i = 6e4, vr = 1e4, gr = 5e3, br = 5e3, wr = 8e3, yr = 15e3, kr = 400, xr = 15, Sr = 25 * 6e4, $r = 2 * 6e4, Tr = 5 * 6e4, Er = 16, Ar = 6, Cr = 2;
 function Mr(e, t, i) {
   return e ? [i ? "fast" : void 0, t ? "fine" : void 0].filter(
     (s) => !!s
@@ -4457,8 +4465,8 @@ class Pr {
       this._tipPolling = !0;
       try {
         const t = this._tip?.end ?? 0;
-        for (let i = 0; i < kr; i++) {
-          if (await new Promise((s) => setTimeout(s, xr)), !this._tipEnabled) return;
+        for (let i = 0; i < xr; i++) {
+          if (await new Promise((s) => setTimeout(s, kr)), !this._tipEnabled) return;
           if (await this._fetchTip(), (this._tip?.end ?? 0) > t) {
             this.onTipUpdate?.();
             return;
@@ -4613,8 +4621,8 @@ class Pr {
     }
   }
 }
-const Rr = 248, zr = 249, Lr = 250, Bt = 251, de = 252, pe = 253, ue = 254, Fr = 255;
-function* _e(e, t, i) {
+const Rr = 248, zr = 249, Lr = 250, Bt = 251, pe = 252, ue = 253, _e = 254, Fr = 255;
+function* fe(e, t, i) {
   const s = new DataView(e.buffer, e.byteOffset, e.byteLength);
   let o = t;
   for (; o + 8 <= i; ) {
@@ -4628,13 +4636,13 @@ function* _e(e, t, i) {
   }
 }
 function Or(e, t, i = 0) {
-  const s = new DataView(e.buffer, e.byteOffset, e.byteLength), o = _e(e, 0, e.length).next().value;
+  const s = new DataView(e.buffer, e.byteOffset, e.byteLength), o = fe(e, 0, e.length).next().value;
   if (!o || o.type !== "moof") return { keys: [], end: null };
-  for (const r of _e(e, o.start, o.end)) {
+  for (const r of fe(e, o.start, o.end)) {
     if (r.type !== "traf") continue;
     let a = 0, n = i, h = null, c = null;
     const d = [];
-    for (const l of _e(e, r.start, r.end)) {
+    for (const l of fe(e, r.start, r.end)) {
       const _ = s.getUint32(l.start) & 16777215;
       if (l.type === "tfhd") {
         let v = l.start + 8;
@@ -4727,12 +4735,12 @@ class Ei {
         return;
       }
       case zr:
-        this._parts = { [Bt]: [], [ue]: [], [de]: [], [pe]: [] };
+        this._parts = { [Bt]: [], [_e]: [], [pe]: [], [ue]: [] };
         return;
       case Bt:
-      case ue:
-      case de:
+      case _e:
       case pe:
+      case ue:
         this._parts?.[t].push(i.slice());
         return;
       case Fr: {
@@ -4741,7 +4749,7 @@ class Ei {
         const r = Ti(o[Bt]), a = Or(r, this._timescale, this._trexFlags);
         s.push({
           kind: "media",
-          data: Ti([r, ...o[ue], ...o[de], ...o[pe]]),
+          data: Ti([r, ...o[_e], ...o[pe], ...o[ue]]),
           time: Ir(r, this._timescale),
           keys: a.keys,
           end: a.end
@@ -4753,7 +4761,7 @@ class Ei {
     }
   }
 }
-const Ai = "/api/protect_stream/ws", Nr = 45 * 86400, Hr = 30, Ci = 12, Vr = 45, Wr = 90, fe = 1, qr = 0.75, jr = 4, Mi = 0.45, Gr = 0.15, Kr = 1.1, Yr = 1.25, Xr = 1, Zr = 2500, Jr = 3e3, Pi = 2, Qr = 10 * 6e4, ta = 1500, ea = 9e4, ia = 2e4, Qt = 36e3, Ri = 45, zi = 5, Li = 3, Ut = Qt + 4e3, sa = 12e3, oa = 4e3, ra = 11e3, Fi = [1e3, 3e3, 8e3], aa = 15e3, na = 4 * 1024 * 1024, ha = 0.75, Oi = 3, la = 1200, Nt = 0.2, Ii = De ? 450 : 250, Di = ["waiting", "stalled", "playing", "pause", "seeking", "seeked", "error", "emptied", "ended", "loadedmetadata", "resize"];
+const Ai = "/api/protect_stream/ws", Nr = 45 * 86400, Hr = 30, Ci = 12, Vr = 45, Wr = 90, me = 1, qr = 0.75, jr = 4, Mi = 0.45, Gr = 0.15, Kr = 1.1, Yr = 1.25, Xr = 1, Zr = 2500, Jr = 3e3, Pi = 2, Qr = 10 * 6e4, ta = 1500, ea = 9e4, ia = 2e4, te = 36e3, Ri = 45, zi = 5, Li = 3, Ut = te + 4e3, sa = 12e3, oa = 4e3, ra = 11e3, Fi = [1e3, 3e3, 8e3], aa = 15e3, na = 4 * 1024 * 1024, ha = 0.75, Oi = 3, la = 1200, Nt = 0.2, Ii = De ? 450 : 250, Di = ["waiting", "stalled", "playing", "pause", "seeking", "seeked", "error", "emptied", "ended", "loadedmetadata", "resize"];
 class ca {
   constructor(t, i = {}) {
     this._hass = t, this._hooks = i, this.base = Math.floor(Date.now() / 1e3) - Nr, this._video = null, this._nvrId = "", this._cameraId = "", this._channel = 0, this._ms = null, this._msUrl = null, this._msOpen = !1, this._mmsStreaming = !0, this._sb = null, this._codecs = "", this._ops = [], this._bfOps = [], this._initMain = null, this._liveGop = null, this._busy = !1, this._lastEvict = 0, this._quotaHold = !1, this._ws = null, this._wsOpening = null, this._gen = 0, this._stream = null, this._deframer = new Ei(), this._retryPending = !1, this._fails = 0, this._progressMark = -1 / 0, this._idleUntil = 0, this._skipFrom = null, this._live = !1, this._liveFirst = null, this._liveKey0 = null, this._liveJoined = !1, this._joinAt = 0, this._liveMovedCt = -1, this._liveMovedAt = 0, this._rejoins = 0, this._liveRestarts = 0, this._wantPlay = !1, this._bound = null, this._boundHit = !1, this._rate = 1, this._lowLatency = !1, this._liveChannel = null, this._epoch = 0, this._settled = !1, this._target = null, this._awaitSeeked = !1, this._seekedAt = 0, this._twoStep = null, this._recoveries = 0, this._notYetSteps = 0, this._bf = null, this._bfFor = null, this._viaNvr = !1, this._keys = [], this._rvfc = 0, this._destroyed = !1, this._epochAt = 0, this._snapAt = 0, this._onSbUpdateEnd = () => {
@@ -5035,7 +5043,7 @@ class ca {
   }
   /** Detach the MediaSource and free the decoder (a detached element keeps it). */
   _dropMedia() {
-    this._stopBackfill("media dropped"), this._ops = [], this._bfOps = [], this._initMain = null, this._liveGop = null, this._busy = !1, this._sb = null, this._codecs = "", this._msOpen = !1, this._quotaHold = !1, this._ms && (this._ms = null, this._video && Jt(this._video), this._msUrl && URL.revokeObjectURL(this._msUrl), this._msUrl = null), this._liveFirst = null, this._liveKey0 = null, this._liveJoined = !1;
+    this._stopBackfill("media dropped"), this._ops = [], this._bfOps = [], this._initMain = null, this._liveGop = null, this._busy = !1, this._sb = null, this._codecs = "", this._msOpen = !1, this._quotaHold = !1, this._ms && (this._ms = null, this._video && Qt(this._video), this._msUrl && URL.revokeObjectURL(this._msUrl), this._msUrl = null), this._liveFirst = null, this._liveKey0 = null, this._liveJoined = !1;
   }
   /** Run the next queued append/remove: a backfill append in progress first
    *  (to its end - see _planBackfillAppend; evictions may cut in, a quota
@@ -5283,7 +5291,7 @@ class ca {
     const t = (async () => {
       const i = this._hass();
       if (!i) throw new Error("Home Assistant not connected");
-      const s = await Yt(i, Ai, 30), o = i.auth?.data?.hassUrl || window.location.origin, r = new URL(s, o);
+      const s = await Xt(i, Ai, 30), o = i.auth?.data?.hassUrl || window.location.origin, r = new URL(s, o);
       r.protocol = r.protocol === "https:" ? "wss:" : "ws:";
       const a = new WebSocket(r.toString());
       return a.binaryType = "arraybuffer", await new Promise((n, h) => {
@@ -5353,7 +5361,7 @@ class ca {
     try {
       const s = this._hass();
       if (!s) throw new Error("Home Assistant not connected");
-      const o = await Yt(s, Ai, 30), r = s.auth?.data?.hassUrl || window.location.origin, a = new URL(o, r);
+      const o = await Xt(s, Ai, 30), r = s.auth?.data?.hassUrl || window.location.origin, a = new URL(o, r);
       a.protocol = a.protocol === "https:" ? "wss:" : "ws:";
       const n = new WebSocket(a.toString());
       if (n.binaryType = "arraybuffer", await new Promise((h, c) => {
@@ -5620,7 +5628,7 @@ class ca {
     const [s, o] = i, r = performance.now();
     if (!this._liveJoined) {
       if (o - s < 0.3) return;
-      this._join(t, this._liveTarget(s, o, this._lowLatency ? Mi : fe), r);
+      this._join(t, this._liveTarget(s, o, this._lowLatency ? Mi : me), r);
       return;
     }
     if (!this._settled) {
@@ -5635,7 +5643,7 @@ class ca {
       return;
     }
     if (t.seeking) return;
-    const a = this._lowLatency ? Mi : fe, n = this._rangeAt(t.currentTime);
+    const a = this._lowLatency ? Mi : me, n = this._rangeAt(t.currentTime);
     if (n && n[1] < s - 0.01 && n[1] - t.currentTime < 0.3) {
       this._jump(t, this._liveTarget(s, o, a));
       return;
@@ -5672,7 +5680,7 @@ class ca {
       this._hooks.problem?.(`${o}: restarting live`), this._stopStream(), this._dropMedia(), this._goLive();
       return;
     }
-    this._hooks.problem?.(`${o}: re-joining live`), this._join(t, this._liveTarget(i, s, fe), r);
+    this._hooks.problem?.(`${o}: re-joining live`), this._join(t, this._liveTarget(i, s, me), r);
   }
   // ---- telemetry (debug: true) -----------------------------------------------
   _log(t, i = {}) {
@@ -5797,13 +5805,13 @@ var da = Object.defineProperty, pa = Object.getOwnPropertyDescriptor, g = (e, t,
     (a = e[r]) && (o = (s ? a(t, i, o) : a(o)) || o);
   return s && o && da(t, i, o), o;
 };
-const Bi = 5 * 6e4, ua = 4e3, Ui = 1, _a = 400, fa = 1200, me = 400, ma = 40, va = 5, ga = 15, ba = 5e3, wa = 15e3, gt = 1e4, ya = "M12.5,3C17.15,3 21.08,6.03 22.47,10.22L20.1,11C19.05,7.81 16.04,5.5 12.5,5.5C10.54,5.5 8.77,6.22 7.38,7.38L10,10H3V3L5.6,5.6C7.45,4 9.85,3 12.5,3Z", xa = "M11.5,3C14.15,3 16.55,4 18.4,5.6L21,3V10H14L16.62,7.38C15.23,6.22 13.46,5.5 11.5,5.5C7.96,5.5 4.95,7.81 3.9,11L1.53,10.22C2.92,6.03 6.85,3 11.5,3Z", ka = "M10,12V22H8V14H6V12H10M18,14V20C18,21.11 17.11,22 16,22H14A2,2 0 0,1 12,20V14A2,2 0 0,1 14,12H16C17.11,12 18,12.9 18,14M14,14V20H16V14H14Z", Ni = 128, us = 247, Sa = 0.9, _s = 0.8, $a = _s, Ta = 90, Ea = 350, Aa = 3e3, Ca = 5 * 6e4, Hi = Qt + 5e3, Ma = 2e3, Pa = 250;
+const Bi = 5 * 6e4, ua = 4e3, Ui = 1, _a = 400, fa = 1200, ve = 400, ma = 40, va = 5, ga = 15, ba = 5e3, wa = 15e3, gt = 1e4, ya = "M12.5,3C17.15,3 21.08,6.03 22.47,10.22L20.1,11C19.05,7.81 16.04,5.5 12.5,5.5C10.54,5.5 8.77,6.22 7.38,7.38L10,10H3V3L5.6,5.6C7.45,4 9.85,3 12.5,3Z", ka = "M11.5,3C14.15,3 16.55,4 18.4,5.6L21,3V10H14L16.62,7.38C15.23,6.22 13.46,5.5 11.5,5.5C7.96,5.5 4.95,7.81 3.9,11L1.53,10.22C2.92,6.03 6.85,3 11.5,3Z", xa = "M10,12V22H8V14H6V12H10M18,14V20C18,21.11 17.11,22 16,22H14A2,2 0 0,1 12,20V14A2,2 0 0,1 14,12H16C17.11,12 18,12.9 18,14M14,14V20H16V14H14Z", Ni = 128, us = 247, Sa = 0.9, _s = 0.8, $a = _s, Ta = 90, Ea = 350, Aa = 3e3, Ca = 5 * 6e4, Hi = te + 5e3, Ma = 2e3, Pa = 250;
 function Vi(e) {
   return e?.name === "NotAllowedError";
 }
 let f = class extends Z {
   constructor() {
-    super(...arguments), this.nvrId = "", this.cameraId = "", this.gaps = [], this.targetTime = Date.now(), this.scrubbing = !1, this.live = !1, this.canTalk = !1, this.now = Date.now(), this.previewDir = "", this.previewMode = "sprites", this.fastPreview = "speed", this.tipEnabled = !1, this.clipEndTime = 0, this.accent = "", this.liveAudioStart = "muted", this.stacked = !1, this.startFs = !1, this.fsHandoff = !1, this.fsTimeline = !1, this.fsTimelineWidth = 165, this.fsTimelineGrabWidth = 0, this.fsTimelinePadding = 100, this.fsTimelineGutter = 140, this.fsTimelineScrim = 0.88, this.fsTimelineScrimExtend = 170, this.cardFs = !1, this.cardFsExit = !1, this.cardFsClose = !1, this.roundCtrl = !1, this.closable = !1, this.phone = !1, this.upright = !1, this.chromeHidden = !1, this.chromeAside = !1, this._uprightBarH = 0, this._posterOn = !1, this._posterGone = !1, this._posterFadeIn = !1, this.fsSide = 0, this.holdCtrl = !1, this._tlReach = 0, this._onTimelineReach = (e) => {
+    super(...arguments), this.nvrId = "", this.cameraId = "", this.gaps = [], this.targetTime = Date.now(), this.scrubbing = !1, this.live = !1, this.canTalk = !1, this.now = Date.now(), this.previewDir = "", this.previewMode = "sprites", this.fastPreview = "speed", this.tipEnabled = !1, this.clipEndTime = 0, this.accent = "", this.liveAudioStart = "muted", this.stacked = !1, this.startFs = !1, this.fsHandoff = !1, this.fsTimeline = !1, this.fsTimelineWidth = 165, this.fsTimelineGrabWidth = 0, this.fsTimelinePadding = 100, this.fsTimelineGutter = 140, this.fsTimelineScrim = 0.88, this.fsTimelineScrimExtend = 170, this.cardFs = !1, this.cardFsExit = !1, this.cardFsClose = !1, this.cardFsBack = !1, this.roundCtrl = !1, this.closable = !1, this.phone = !1, this.upright = !1, this.chromeHidden = !1, this.chromeAside = !1, this._uprightBarH = 0, this._posterOn = !1, this._posterGone = !1, this._posterFadeIn = !1, this.fsSide = 0, this.holdCtrl = !1, this._tlReach = 0, this._onTimelineReach = (e) => {
       this._tlReach = e.detail.px;
     }, this._hostW = 0, this._leftInset = 0, this._hostH = 0, this._player = new ca(() => this.hass, {
       frame: (e) => this._onFrame(e),
@@ -5959,7 +5967,7 @@ let f = class extends Z {
       e.stopPropagation();
       const t = this._player.wallTime;
       if (t == null) return;
-      const i = t + gt, s = this._player.timeshiftable(i) || i <= Date.now() - Qt;
+      const i = t + gt, s = this._player.timeshiftable(i) || i <= Date.now() - te;
       if (i >= Date.now() - Ma || !s) {
         this.dispatchEvent(new CustomEvent("go-live", { bubbles: !0, composed: !0 }));
         return;
@@ -6000,11 +6008,11 @@ let f = class extends Z {
     ), this._visObserver.observe(this), document.addEventListener("visibilitychange", this._onDocVisibility), this._stageWatch = setInterval(() => this._checkStage(), 1e3), this.hasUpdated && (this._reattached = !0, this.requestUpdate());
   }
   disconnectedCallback() {
-    super.disconnectedCallback(), clearInterval(this._stageWatch), this._stopTalk(), this._ctrlRO?.disconnect(), this._ctrlRO = void 0, this._ctrlObserved = void 0, this._mode === "recorded" && (this._resumeAt = this._player.wallTime ?? this._resumeAt, this._resumePaused = this._followPaused), this._loadedForTime = void 0, this._resetAudioSession(), clearTimeout(this._followCtrlTimer), clearTimeout(this._scrubFineTimer), clearTimeout(this._livePreviewWarmTimer), this._releaseFrame(), document.removeEventListener("fullscreenchange", this._onFsChange), this.removeEventListener("timeline-reach", this._onTimelineReach), this._hostRo?.disconnect(), this.removeEventListener("pointerdown", this._keepCtrlAlive, !0), this.removeEventListener("pointermove", this._keepCtrlAlive, !0), this.removeEventListener("pointerdown", this._onPressCapture, !0), this.removeEventListener("pointerup", this._onReleaseCapture, !0), this.removeEventListener("pointercancel", this._onCancelCapture, !0), this.removeEventListener("click", this._onClickCapture, !0), clearTimeout(this._pendingTap?.timer), this._pendingTap = void 0, this._visObserver?.disconnect(), this._visObserver = void 0, document.removeEventListener("visibilitychange", this._onDocVisibility), clearTimeout(this._suspendTimer), this._suspended = !1, this._player.suspend(), this._resetPreviewSlots(), this._preview.destroy(), Se(this.renderRoot);
+    super.disconnectedCallback(), clearInterval(this._stageWatch), this._stopTalk(), this._ctrlRO?.disconnect(), this._ctrlRO = void 0, this._ctrlObserved = void 0, this._mode === "recorded" && (this._resumeAt = this._player.wallTime ?? this._resumeAt, this._resumePaused = this._followPaused), this._loadedForTime = void 0, this._resetAudioSession(), clearTimeout(this._followCtrlTimer), clearTimeout(this._scrubFineTimer), clearTimeout(this._livePreviewWarmTimer), this._releaseFrame(), document.removeEventListener("fullscreenchange", this._onFsChange), this.removeEventListener("timeline-reach", this._onTimelineReach), this._hostRo?.disconnect(), this.removeEventListener("pointerdown", this._keepCtrlAlive, !0), this.removeEventListener("pointermove", this._keepCtrlAlive, !0), this.removeEventListener("pointerdown", this._onPressCapture, !0), this.removeEventListener("pointerup", this._onReleaseCapture, !0), this.removeEventListener("pointercancel", this._onCancelCapture, !0), this.removeEventListener("click", this._onClickCapture, !0), clearTimeout(this._pendingTap?.timer), this._pendingTap = void 0, this._visObserver?.disconnect(), this._visObserver = void 0, document.removeEventListener("visibilitychange", this._onDocVisibility), clearTimeout(this._suspendTimer), this._suspended = !1, this._player.suspend(), this._resetPreviewSlots(), this._preview.destroy(), qt(this.renderRoot);
   }
   willUpdate(e) {
     if (this.clipEndTime > 0 && (e.has("targetTime") || e.has("cameraId")) || e.has("cameraId") ? this._releaseFrame() : e.has("scrubbing") && !this.scrubbing && this._holdFrame(!0), e.has("cameraId") && (this._loadedForTime = void 0), e.has("poster") && (clearTimeout(this._posterTimer), this._posterOn = !!this.poster, this._posterGone = !1, this._posterFadeIn = !!this.poster && this._mode !== null), (e.has("live") && !this.live || e.has("cameraId") || e.has("canTalk") && !this.canTalk) && this._stopTalk(), e.has("scrubbing") && !this.scrubbing)
-      for (const i of [this._previewVidA, this._previewVidB]) i && Jt(i);
+      for (const i of [this._previewVidA, this._previewVidB]) i && Qt(i);
   }
   _onHostVisibility(e) {
     e !== !this._hidden && (this._hidden = !e, clearTimeout(this._suspendTimer), this._hidden ? (this._hiddenAt = Date.now(), this._resumeOnShow = !this.live && !this.scrubbing && this._mode === "recorded" && !this._followPaused, this._resetAudioSession(), this._muteAndPauseAll(), this._suspendTimer = setTimeout(() => this._suspend(), Aa)) : this._suspended ? (!this.live && Date.now() - this._hiddenAt > Ca && this.dispatchEvent(new CustomEvent("go-live", { bubbles: !0, composed: !0 })), this._unsuspend()) : this._resumeAfterVisible());
@@ -6100,7 +6108,7 @@ let f = class extends Z {
   // ---- the player's hooks ----------------------------------------------------
   /** Every presented frame of the current seek / live switch (wall-clock ms). */
   _onFrame(e) {
-    if (this._blank && (this._blank = !1, this._posterOn || this._mainVideo?.animate([{ opacity: 0 }, { opacity: 1 }], { duration: Lt, easing: "ease-out" })), this._frozen && this._releaseFrame(), this._posterOn && !this._posterGone && (this._posterGone = !0, clearTimeout(this._posterTimer), this._posterTimer = setTimeout(() => this._posterOn = !1, Lt + 60)), this._mode !== "recorded" || this.scrubbing) return;
+    if (this._blank && (this._blank = !1, this._posterOn || this._mainVideo?.animate([{ opacity: 0 }, { opacity: 1 }], { duration: Ft, easing: "ease-out" })), this._frozen && this._releaseFrame(), this._posterOn && !this._posterGone && (this._posterGone = !0, clearTimeout(this._posterTimer), this._posterTimer = setTimeout(() => this._posterOn = !1, Ft + 60)), this._mode !== "recorded" || this.scrubbing) return;
     const t = performance.now(), i = this._lastWallReported === void 0 ? void 0 : this._lastWallReported + (t - this._lastTimeReport) * (this._mainVideo?.playbackRate ?? 1);
     if (!(i === void 0 || Math.abs(e - i) > 1e3) && t - this._lastTimeReport < Pa) return;
     this._lastTimeReport = t, this._lastWallReported = e, this.dispatchEvent(
@@ -6147,7 +6155,7 @@ let f = class extends Z {
   /** Position recorded playback at `tIn` (clamped to the event / what exists). */
   _seekRecorded(e) {
     let t = Math.max(this._seekFloor, Math.min(e, this._seekCeiling));
-    !this._player.isAvailable(t) && !this._eventEnd && (t = Math.min(t, Date.now() - Qt)), this._followNow = t, this._lastWallReported = void 0, this._player.seek(t, { play: !this._followPaused });
+    !this._player.isAvailable(t) && !this._eventEnd && (t = Math.min(t, Date.now() - te)), this._followNow = t, this._lastWallReported = void 0, this._player.seek(t, { play: !this._followPaused });
   }
   firstUpdated() {
     this._fsDlg && (this._fsDlg.open = !0), this.startFs && (this.stacked ? (this._forceRotate = this._rotateForFs(), this._isFs = !0) : this.requestFullscreen?.().catch(() => {
@@ -6225,13 +6233,13 @@ let f = class extends Z {
   _updateScrubSpeed(e) {
     const t = performance.now(), i = this._scrubVelPrev;
     this._scrubVelPrev = { t: e, at: t };
-    const s = i ? t - i.at : 0, o = i && s > 0 && s <= me ? Math.abs(e - i.t) / s : 0;
+    const s = i ? t - i.at : 0, o = i && s > 0 && s <= ve ? Math.abs(e - i.t) / s : 0;
     if (i && e !== i.t && (this._scrubDir = e > i.t ? 1 : -1), this.fastPreview === "off") {
       this._coarseScrub = !1;
       return;
     }
     if (this.fastPreview === "always") {
-      this._coarseScrub = !!i && e !== i.t && s > 0 && s <= me;
+      this._coarseScrub = !!i && e !== i.t && s > 0 && s <= ve;
       return;
     }
     const r = this._preview.blockMs();
@@ -6240,7 +6248,7 @@ let f = class extends Z {
   _scheduleFineScrubUpgrade() {
     clearTimeout(this._scrubFineTimer), this._scrubFineTimer = void 0, !(!this._coarseScrub || !this.scrubbing) && (this._scrubFineTimer = setTimeout(() => {
       this._scrubFineTimer = void 0, this.scrubbing && this._updatePreview();
-    }, me + 25));
+    }, ve + 25));
   }
   async _resolvePlayable(e) {
     if (this._coarseScrub) {
@@ -6843,11 +6851,11 @@ let f = class extends Z {
           <ha-icon icon=${this._talk === "idle" ? "mdi:microphone-off" : "mdi:microphone"}></ha-icon>
         </button>` : b, G = T ? W : b;
     if (this.cardFs || this.roundCtrl) {
-      const H = `${this._followCtrl ? "show" : ""} ${t ? "inert" : ""}`, et = this._tlReach || this.fsTimelineWidth, Y = this.fsTimeline ? et + this.fsTimelineGutter : 0, B = this.cardFs ? this.phone ? Math.max(Y, this.fsSide) : Y + this.fsSide : 0, y = !this.cardFs && !i && this.clipEndTime > this.targetTime, S = this.cardFs ? this.phone ? $a : 1 : this.stacked ? _s : Sa, V = us * S, st = this._hostW - B - this._leftInset, vs = this._hostW ? (st - V - 48) / 2 : Ni * S, gs = Math.max(28 * S, Math.min(Ni * S, Math.floor(vs))), Be = this._hostW && st < V + 2 * 28 * S + 8 ? "crowded" : "", Ue = (B - this._leftInset) / 2, bs = this.upright ? 0 : Ue, ws = this.stacked && this.roundCtrl && this._hostW ? `--upc-vc-top:${this._picCentreY()}px;` : "", Ft = `--upc-fs-shift:${Ue}px;--upc-bar-shift:${bs}px;--upc-vc-gap:${gs}px;--upc-vc-row:${V}px;--vc-k:${S};${ws}`, Ne = (Q) => u`<svg class="vc-skip-icon" viewBox="0 0 24 24" aria-hidden="true">
+      const H = `${this._followCtrl ? "show" : ""} ${t ? "inert" : ""}`, et = this._tlReach || this.fsTimelineWidth, Y = this.fsTimeline ? et + this.fsTimelineGutter : 0, B = this.cardFs ? this.phone ? Math.max(Y, this.fsSide) : Y + this.fsSide : 0, y = !this.cardFs && !i && this.clipEndTime > this.targetTime, S = this.cardFs ? this.phone ? $a : 1 : this.stacked ? _s : Sa, V = us * S, st = this._hostW - B - this._leftInset, vs = this._hostW ? (st - V - 48) / 2 : Ni * S, gs = Math.max(28 * S, Math.min(Ni * S, Math.floor(vs))), Be = this._hostW && st < V + 2 * 28 * S + 8 ? "crowded" : "", Ue = (B - this._leftInset) / 2, bs = this.upright ? 0 : Ue, ws = this.stacked && this.roundCtrl && this._hostW ? `--upc-vc-top:${this._picCentreY()}px;` : "", Ot = `--upc-fs-shift:${Ue}px;--upc-bar-shift:${bs}px;--upc-vc-gap:${gs}px;--upc-vc-row:${V}px;--vc-k:${S};${ws}`, Ne = (Q) => u`<svg class="vc-skip-icon" viewBox="0 0 24 24" aria-hidden="true">
           <g transform="translate(0 -1)">
-            <path class="arc ${Q ? "fwd" : ""}" d=${Q ? xa : ya}></path>
+            <path class="arc ${Q ? "fwd" : ""}" d=${Q ? ka : ya}></path>
           </g>
-          <path transform="translate(0 1)" d=${ka}></path>
+          <path transform="translate(0 1)" d=${xa}></path>
         </svg>`, He = u`<button
           class="vc-skip press"
           @pointerdown=${this._pressFlash}
@@ -6880,12 +6888,12 @@ let f = class extends Z {
       return u`
         ${z}
         ${this.cardFs ? u`<i class="vinset" aria-hidden="true"></i>` : b}
-        <div class="vshade ${H} ${y ? "seek" : ""}" style=${Ft}></div>
-        ${this.upright ? b : u`<div class="vcshade ${H} ${Be}" style=${Ft}></div>`}
-        ${this.upright ? b : u`<div class="vcenter ${H} ${Be}" style=${Ft}>${He}</div>`}
+        <div class="vshade ${H} ${y ? "seek" : ""}" style=${Ot}></div>
+        ${this.upright ? b : u`<div class="vcshade ${H} ${Be}" style=${Ot}></div>`}
+        ${this.upright ? b : u`<div class="vcenter ${H} ${Be}" style=${Ot}>${He}</div>`}
         <div
           class="vctrl fs card ${H} ${T ? "has-talk" : ""}"
-          style=${Ft}
+          style=${Ot}
           @click=${(Q) => Q.stopPropagation()}
         >
           ${this.upright ? u`<div class="vc-row">${He}</div>` : b}
@@ -7063,15 +7071,18 @@ let f = class extends Z {
     </div>`;
   }
   /** cardFs: the host's camera picker (top) and events panel (right), and the
-   *  close X when the exit is one (`cardFsClose`). */
+   *  close X - or back chevron (`cardFsBack`) - when the exit is one
+   *  (`cardFsClose`). */
   _renderCardChrome() {
     if (!this.cardFs) return b;
     const e = this._followCtrl ? "show" : "";
     return u`<div class="fs-top ${e}"><slot name="fs-top"></slot></div>
       <div class="fs-side ${e}"><slot name="fs-side"></slot></div>
-      ${this.cardFsExit && this.cardFsClose ? u`<button class="fs-close" @click=${this._exitCardFs} title="Close" aria-label="Close">
-            <svg viewBox="0 0 24 24"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"></path></svg>
-          </button>` : b}`;
+      ${this.cardFsExit && this.cardFsClose ? this.cardFsBack ? u`<button class="fs-close back ${e}" @click=${this._exitCardFs} title="Back" aria-label="Back">
+              <svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"></path></svg>
+            </button>` : u`<button class="fs-close" @click=${this._exitCardFs} title="Close" aria-label="Close">
+              <svg viewBox="0 0 24 24"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"></path></svg>
+            </button>` : b}`;
   }
   render() {
     const e = this._stage(), t = u`<canvas class="freeze" ?hidden=${!this._frozen}></canvas>`;
@@ -7246,13 +7257,13 @@ f.styles = ft`
       object-fit: cover;
       z-index: 1;
       pointer-events: none;
-      transition: opacity ${Lt}ms ease-out;
+      transition: opacity ${Ft}ms ease-out;
     }
     .poster.gone {
       opacity: 0;
     }
     .poster.in {
-      animation: upc-poster-in ${Lt}ms ease-out;
+      animation: upc-poster-in ${Ft}ms ease-out;
     }
     @keyframes upc-poster-in {
       from {
@@ -7530,6 +7541,38 @@ f.styles = ft`
         background: rgba(255, 255, 255, 0.16);
       }
     }
+    /* cardFsBack: the same button as a back chevron, top-left - 12 px in like
+       the dashboards' subview back buttons, past the edges the system covers
+       in the frame's own orientation (the host's --upc-fs-left / --upc-fs-top:
+       turned sideways on a phone the frame's left edge is the screen's top,
+       the status bar and camera cutout). Unlike the X it comes and goes with
+       the controls (.show, like .fs-top); visibility follows the fade so a
+       hidden one can't be tapped. It sits UNDER the camera picker (8 < 9):
+       open, the sheet covers it like the rest of the screen - on top, the
+       chevron hid the first camera tile. */
+    .fs-close.back {
+      top: calc(24px + var(--upc-fs-top, env(safe-area-inset-top, 0px)));
+      right: auto;
+      left: calc(12px + var(--upc-fs-left, env(safe-area-inset-left, 0px)));
+      z-index: 8;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition:
+        transform 0.2s cubic-bezier(0.32, 0.72, 0, 1),
+        background-color 0.2s,
+        opacity 0.2s ease,
+        visibility 0s linear 0.2s;
+    }
+    .fs-close.back.show {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      transition:
+        transform 0.2s cubic-bezier(0.32, 0.72, 0, 1),
+        background-color 0.2s,
+        opacity 0.2s ease;
+    }
     .fs-close svg {
       width: 22px;
       height: 22px;
@@ -7537,6 +7580,7 @@ f.styles = ft`
       stroke: currentColor;
       stroke-width: 2.6;
       stroke-linecap: round;
+      stroke-linejoin: round;
     }
     /* While the strip is up, keep every control clear of it: the bar's gradient
        still spans full width, only its contents move in. Both fullscreen
@@ -8372,6 +8416,9 @@ g([
   p({ type: Boolean })
 ], f.prototype, "cardFsClose", 2);
 g([
+  p({ type: Boolean })
+], f.prototype, "cardFsBack", 2);
+g([
   p({ type: Boolean, reflect: !0, attribute: "roundctrl" })
 ], f.prototype, "roundCtrl", 2);
 g([
@@ -8523,7 +8570,7 @@ var Ra = Object.defineProperty, za = Object.getOwnPropertyDescriptor, N = (e, t,
     (a = e[r]) && (o = (s ? a(t, i, o) : a(o)) || o);
   return s && o && Ra(t, i, o), o;
 };
-const La = 3e4, Fa = 2 * 6e4, Oa = 136, Ia = 12, Da = 450, fs = 16, qt = 14, ms = (e) => (e.tablet_events_thumbnail_size ?? 145) + 168;
+const La = 3e4, Fa = 2 * 6e4, Oa = 136, Ia = 12, Da = 450, fs = 16, jt = 14, ms = (e) => (e.tablet_events_thumbnail_size ?? 145) + 168;
 let D = class extends Z {
   constructor() {
     super(...arguments), this.stacked = !1, this._data = /* @__PURE__ */ new Map(), this._strip = [], this._loaded = !1, this._expanded = !1, this._lastPlayedKey = "", this._minuteTick = 0, this._thumbVersion = 0, this._gridView = 2, this._gridUnder = !1, this._closing = !1, this._chromeHidden = !1, this._xfToken = 0, this._lastPlayedCam = "", this._loader = new as(2, () => {
@@ -8541,7 +8588,7 @@ let D = class extends Z {
       if (this._closing = !0, this._chromeHidden = !0, this._gridUnder = !1, this._clearUnder(), await this.updateComplete, i !== this._xfToken) return;
       const r = this._thumbEl(this._lastPlayedKey);
       let a;
-      r ? (a = ke(e, ct(r, this), s, o, { out: !0 }), e.querySelector(".card-strip")?.animate([{ opacity: 1 }, { opacity: 0, offset: 0.3 }, { opacity: 0 }], {
+      r ? (a = Se(e, ct(r, this), s, o, { out: !0 }), e.querySelector(".card-strip")?.animate([{ opacity: 1 }, { opacity: 0, offset: 0.3 }, { opacity: 0 }], {
         duration: U,
         fill: "forwards"
       })) : a = e.animate([{ opacity: 1, transform: "none" }, { opacity: 0, transform: "scale(0.94)" }], {
@@ -8787,7 +8834,7 @@ let D = class extends Z {
         });
     if (d) {
       const M = this.stacked ? v.videoBox() : { x: 0, y: 0, w: w.w, h: w.h };
-      T.push(ke(_, { ...d, y: d.y + l }, w, M)), _.querySelector(".card-strip")?.animate([{ opacity: 0 }, { opacity: 0, offset: 0.55 }, { opacity: 1 }], {
+      T.push(Se(_, { ...d, y: d.y + l }, w, M)), _.querySelector(".card-strip")?.animate([{ opacity: 0 }, { opacity: 0, offset: 0.55 }, { opacity: 1 }], {
         duration: U
       });
     } else
@@ -8930,7 +8977,7 @@ let D = class extends Z {
       ></upc-event-strip>
       ${this._expanded ? s ? u`<div class="playoverlay" @click=${this._dismiss}>
               <div class="scrim"></div>
-              ${It(
+              ${Mt(
       r,
       u`<div class="playbox" style=${h} @click=${(c) => c.stopPropagation()}>
                   <div class="card-pic"></div>
@@ -8950,7 +8997,7 @@ let D = class extends Z {
                   .aspect=${this.config.grid_aspect ?? "16/9"}
                   @tile-open=${this._onTileOpen}
                 ></upc-live-grid>` : b}
-            ${s ? It(
+            ${s ? Mt(
       r,
       u`<div class="playwrap" style=${h}>
                     <div class="card-pic"></div>
@@ -9002,7 +9049,7 @@ let D = class extends Z {
           </div>
           ${i ? u`<div class="playoverlay" @click=${this._dismiss}>
                 <div class="scrim"></div>
-                ${It(
+                ${Mt(
       o,
       u`<div class="playbox" @click=${(v) => v.stopPropagation()}>
                     ${this._renderPlayer(i, r, t)}
@@ -9051,7 +9098,7 @@ let D = class extends Z {
                 .aspect=${this.config.grid_aspect ?? "16/9"}
                 @tile-open=${this._onTileOpen}
               ></upc-live-grid>` : b}
-          ${i ? It(o, u`<div class="playwrap">${this._renderPlayer(i, r, t)}</div>`) : b}
+          ${i ? Mt(o, u`<div class="playwrap">${this._renderPlayer(i, r, t)}</div>`) : b}
         </div>
       </div>
     `;
@@ -9322,9 +9369,9 @@ D.styles = ft`
        the insets size it (the grid's own height:100% would win over bottom).
        The grid-density control lives in the card's header row. */
     .tablet upc-live-grid {
-      top: ${qt}px;
-      right: ${qt - 12}px;
-      bottom: ${qt - 12}px;
+      top: ${jt}px;
+      right: ${jt - 12}px;
+      bottom: ${jt - 12}px;
       height: auto;
     }
   `;
@@ -9393,7 +9440,7 @@ const Na = 3e4, Wi = 0.4, Ha = u`<svg viewBox="0 0 24 24">
 </svg>`, Va = u`<svg viewBox="0 0 24 24">
   <rect x="4" y="5" width="6.6" height="14" rx="1.5"></rect>
   <rect x="13.4" y="5" width="6.6" height="14" rx="1.5"></rect>
-</svg>`, Wa = 6e4, qa = 100, ja = 52, Ga = 40, Ka = 72, Ya = 84, $e = 12, Xa = 24, bt = 28, Za = 150, Ja = 160, Qa = 500, tn = 2 * 6e4, en = "3.2.0", sn = 2e3, on = 1e3, rn = 33, an = 1.3, nn = 1.15;
+</svg>`, Wa = 6e4, qa = 100, ja = 52, Ga = 40, Ka = 72, Ya = 84, $e = 12, Xa = 24, bt = 28, Za = 150, Ja = 160, Qa = 500, tn = 2 * 6e4, en = "3.3.0", sn = 2e3, on = 1e3, rn = 33, an = 1.3, nn = 1.15;
 let Et = 0, qi = "", $ = class extends Z {
   constructor() {
     super(...arguments), this._gaps = [], this._targetTime = Date.now(), this._scrubbing = !1, this._liveMode = !0, this._livePaused = !1, this._now = Date.now(), this._nvrId = "", this._mode = "timeline", this._activeCamera = "", this._swapDir = 0, this._xf = null, this._panelChromeHidden = !1, this._xfToken = 0, this._galleryOpen = !1, this._eventsOpen = !1, this._eventsMounted = !1, this._calOpen = !1, this._zoomPanel = !1, this._calCursor = { y: 0, m: 0 }, this._hostWidth = 0, this._hostHeight = 0, this._thumbVersion = 0, this._clipEnd = 0, this._manifestBands = [], this._preMs = 0, this._postMs = 0, this._lastSyncTrigger = 0, this._loader = new as(2, () => {
@@ -9445,7 +9492,7 @@ let Et = 0, qi = "", $ = class extends Z {
       this._calCursor = { y: e.getFullYear(), m: e.getMonth() }, this._calOpen = !0, window.addEventListener("pointerdown", this._outsideCalClose, !0);
     }, this._calToken = 0, this._calClosing = !1, this._outsideCalClose = (e) => {
       const t = e.composedPath(), i = this.renderRoot.querySelector(".cal-pop"), s = this.renderRoot.querySelector(".date-pill");
-      i && t.includes(i) || s && t.includes(s) || (e.preventDefault(), e.stopPropagation(), we(), this._closeCal());
+      i && t.includes(i) || s && t.includes(s) || (e.preventDefault(), e.stopPropagation(), ye(), this._closeCal());
     }, this._onLivePlaying = (e) => {
       this._livePaused = !e.detail.playing, e.detail.playing && this._liveMode && !this._scrubbing && this._domain && (this._now = Date.now(), this._domain = j(this._now, L(this._domain), this._phFrac()));
     }, this._onScrubStart = () => {
@@ -9495,7 +9542,7 @@ let Et = 0, qi = "", $ = class extends Z {
         window.removeEventListener("pointerdown", this._outsideSheetClose, !0);
         return;
       }
-      t.includes(i) || s && t.includes(s) || (e.preventDefault(), e.stopPropagation(), we(), this._closeCamSheet());
+      t.includes(i) || s && t.includes(s) || (e.preventDefault(), e.stopPropagation(), ye(), this._closeCamSheet());
     };
   }
   /** Events both views render: the manifest's raw NVR events, gap-merged into
@@ -9566,18 +9613,18 @@ let Et = 0, qi = "", $ = class extends Z {
     }
     await c.updateComplete;
     const _ = c.videoBox(), v = document.createElement("img");
-    v.src = s, v.className = "ghost", Object.assign(v.style, { left: `${_.x}px`, top: `${_.y}px`, width: `${_.w}px`, height: `${_.h}px` }), d.append(v), await ke(v, a, _, { x: 0, y: 0, w: _.w, h: _.h }).finished.catch(() => {
+    v.src = s, v.className = "ghost", Object.assign(v.style, { left: `${_.x}px`, top: `${_.y}px`, width: `${_.w}px`, height: `${_.h}px` }), d.append(v), await Se(v, a, _, { x: 0, y: 0, w: _.w, h: _.h }).finished.catch(() => {
     }), n === this._xfToken && (this._panelPoster = s), setTimeout(() => v.remove(), 300);
   }
   /** The camera screen zooms open out of `from` (see _xf) - turning as it
    *  grows, into the phone's sideways screen. */
   async _zoomIn(e) {
-    const t = ++this._xfToken, i = this.getBoundingClientRect(), s = sr(e, this), o = e.view ? ct(e.view, this) : null, r = o && xi(s, o) || s, a = { x: r.x + i.left, y: r.y + i.top, w: r.w, h: r.h };
+    const t = ++this._xfToken, i = this.getBoundingClientRect(), s = sr(e, this), o = e.view ? ct(e.view, this) : null, r = o && ki(s, o) || s, a = { x: r.x + i.left, y: r.y + i.top, w: r.w, h: r.h };
     this._panelPoster = e.poster, this._panelChromeHidden = !0, this._xf = "in", await this.updateComplete;
     const n = this.renderRoot.querySelector("ha-card.panel"), h = n?.querySelector("upc-media-view");
     if (t !== this._xfToken || !n || !h) return this._settleZoom(t);
     await h.updateComplete;
-    const c = this._flyer(n), d = e.poster ? h.videoBox() : { x: 0, y: 0, w: c.el.offsetWidth, h: c.el.offsetHeight }, l = ki(c.el, a, d, c.angle);
+    const c = this._flyer(n), d = e.poster ? h.videoBox() : { x: 0, y: 0, w: c.el.offsetWidth, h: c.el.offsetHeight }, l = xi(c.el, a, d, c.angle);
     this.renderRoot.querySelector(".xf-dim")?.animate([{ opacity: 0 }, { opacity: Wi }], { duration: U, easing: X(), fill: "forwards" }), await l.finished.catch(() => {
     }), this._settleZoom(t);
   }
@@ -9597,10 +9644,10 @@ let Et = 0, qi = "", $ = class extends Z {
     this._panelChromeHidden = !0, this._xf = "out", await this.updateComplete;
     const a = this.renderRoot.querySelector("upc-multi-view"), n = a ? await a.zoomTarget(t) : null;
     if (e !== this._xfToken) return;
-    const h = n ? yi(n.el.getBoundingClientRect()) : null, c = h && n?.view ? xi(h, yi(n.view.getBoundingClientRect())) : h;
+    const h = n ? yi(n.el.getBoundingClientRect()) : null, c = h && n?.view ? ki(h, yi(n.view.getBoundingClientRect())) : h;
     let d;
     if (c)
-      d = ki(o.el, c, r, o.angle, { out: !0 });
+      d = xi(o.el, c, r, o.angle, { out: !0 });
     else {
       const l = `rotate(${o.angle}deg)`;
       d = o.el.animate(
@@ -9623,7 +9670,7 @@ let Et = 0, qi = "", $ = class extends Z {
    *  PHONE_FS_PLAYHEAD_FRAC). ONE value for the card's domain math and the
    *  timeline — they must agree, or the marker and the footage drift apart. */
   _phFrac() {
-    return this._hostWidth && this._phoneScreen() ? ao : ie;
+    return this._hostWidth && this._phoneScreen() ? ao : se;
   }
   /** The phone's camera screen (stacked layout) turns sideways for landscape
    *  footage on an upright phone - you turn the phone to watch (iOS can't lock
@@ -9645,7 +9692,7 @@ let Et = 0, qi = "", $ = class extends Z {
   _canTalk(e) {
     const t = this.hass?.entities, i = this._talkCache;
     if (i && i.entities === t && i.camera === e) return i.can;
-    const s = ko(this.hass, e);
+    const s = xo(this.hass, e);
     return this._talkCache = { entities: t, camera: e, can: s }, s;
   }
   /** The phone's camera screen kept UPRIGHT (portrait footage, see
@@ -9906,7 +9953,7 @@ let Et = 0, qi = "", $ = class extends Z {
     t.style.pointerEvents = e ? "" : "none";
     const r = t.querySelector(".cal-scrim");
     r?.getAnimations().forEach((c) => c.cancel()), i.getAnimations().forEach((c) => c.cancel()), r?.animate([{ opacity: e ? 0 : 1 }, { opacity: e ? 1 : 0 }], {
-      duration: e ? Math.round(Xt * 0.7) : Zt,
+      duration: e ? Math.round(Zt * 0.7) : Jt,
       easing: "cubic-bezier(0.22, 1, 0.36, 1)",
       fill: o
     });
@@ -10329,6 +10376,7 @@ let Et = 0, qi = "", $ = class extends Z {
           .cardFs=${!0}
           .cardFsExit=${!!this._drill || !!r.back_button}
           .cardFsClose=${!!r.fs_close_button}
+          .cardFsBack=${r.fs_close_button === "back"}
           .poster=${this._panelPoster}
           .chromeHidden=${this._panelChromeHidden}
           .chromeAside=${this._calOpen && !this._calClosing}
@@ -10519,7 +10567,7 @@ $.styles = ft`
       flex: 1 1 auto;
       align-self: stretch; /* the title's line: the control centres on it */
       position: relative;
-      margin-right: ${qt - 12}px; /* 12 = the card padding above */
+      margin-right: ${jt - 12}px; /* 12 = the card padding above */
     }
     /* Segmented control: rows / 2 columns. Absolutely centred so its height
        doesn't grow the header row; fades out while the cameras are away
@@ -11062,12 +11110,15 @@ $.styles = ft`
        controls right of it): the side cutout held in landscape - and turned
        sideways, the screen's TOP, the status bar and camera cutout (user,
        2026-10-31: skip-back sat under it on an iPhone; the simulator has no
-       inset). */
+       inset). And its top edge (media-view's back chevron sits below it):
+       turned, the screen's right side. */
     ha-card.panel.phone {
       --upc-fs-left: env(safe-area-inset-left, 0px);
+      --upc-fs-top: env(safe-area-inset-top, 0px);
     }
     ha-card.panel.phone.turned {
       --upc-fs-left: env(safe-area-inset-top, 0px);
+      --upc-fs-top: env(safe-area-inset-right, 0px);
     }
     /* Its chrome, sized for a phone: the picker's tiles and names, the
        chevrons, the events column's margins. */

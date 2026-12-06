@@ -341,16 +341,24 @@ of each and editing either path edits this repo. Two consequences:
   popup, whose X closes it; with `fs_close_button` (`cardFsClose`, 2026-11-07, the user's
   tablet Cameras view) the exit leaves the row and is a round glass X 24 px from the top-right
   corner instead - `.fs-close` in `_renderCardChrome`, never fading with the controls, hidden
-  only by `chromeHidden` - the same X as the dashboard's pop-ups). Both groups are centred in the area the timeline leaves FREE —
+  only by `chromeHidden` - the same X as the dashboard's pop-ups; `fs_close_button: back`
+  (`cardFsBack`, 2026-11-07, the user's PHONE dashboard, where every pop-up became a subview)
+  makes it the subviews' back chevron in the top-LEFT corner instead, 12 px + `--upc-fs-left` in
+  and 24 px + `--upc-fs-top` down - the card publishes both per orientation: turned sideways the
+  frame's left edge is the screen's top and its top edge the screen's right side - and, unlike
+  the X, it fades WITH the controls (`show` = `_followCtrl`; user: "only visible with other UI
+  elements")). Both groups are centred in the area the timeline leaves FREE —
   left of its resting time pill (the scrubber reports `timeline-reach` = ruler edge to that
   pill's left edge, measured only when its anchor moves), its gutter, and the events panel
   while open (`--upc-fs-shift` = half of that). The middle row's gap is `VC_GAP` 128px,
   narrowed only to fit the free area (host width via ResizeObserver; 87px with the panel open
   on the 1207px tablet card). Disabled buttons fade only the glyph (60% white on the full
   disc); speed above 1x = the deep accent. LAYERS (host stacking context): video 0 <
-  shades `.vshade`/`.vcshade` 4 < strip 5 < buttons 6 < events panel 8 < camera picker 9 —
+  shades `.vshade`/`.vcshade` 4 < strip 5 < buttons 6 < events panel 8 (and the back
+  chevron, after it in the tree) < camera picker 9 < close X 10 —
   a shade painted on the buttons' layer dimmed the timeline's foot (date pill, live arrow),
-  and the picker must cover an open events panel. Press feedback: `_pressFlash` adds
+  and the picker must cover an open events panel and the back chevron (user, 2026-11-08:
+  the chevron sat on the first camera tile, both phone orientations). Press feedback: `_pressFlash` adds
   `pressed` while held (>= `PRESS_MIN_MS` 90 so a quick tap still shows). User-chosen style
   `.press` ("iPhone player") on the colour-keeping buttons (skips, play-pause, exit): shrink
   .92 + slightly grey disc, spring back; skips also spin their arrow 40deg (`_spinArc`). A
@@ -681,6 +689,12 @@ of each and editing either path edits this repo. Two consequences:
   were always fine). Fixed by naming it `h<start>-<end>.mp4`. Same trap applies to any future
   re-made artefact — scrub.py's head sidecars and partial sheets carry `h<start>-<end>` too, and a
   sheet is never rewritten under the same name.
+- **WebKit keeps a reused flex row at its OLD height when its tiles gain `aspect-ratio`
+  (2026-12-06).** The 1-column density (`:host([scrollmode])` gives `.tile` an aspect-ratio)
+  reused the 2-column grid's two rows: in Safari they stayed 0 px tall, only the two rows created
+  new showed (Chrome re-laid them out). `upc-live-grid` now renders the grid `keyed` on
+  columns/scrollMode/stacked and releases the old tiles' videos in `willUpdate` first. Reproduce
+  with the WebKitGTK probe (tablet `house_cameras`, `_setMultiGridView(1)`, tile rects).
 - **`upc-live-grid` can be hidden without disconnecting.** Bubble popups and cached views use
   `display:none`; removing a video later does not stop its pipeline. The grid's IntersectionObserver
   calls `releaseVideosIn()` BEFORE rendering streams out, then remounts fresh players when visible.

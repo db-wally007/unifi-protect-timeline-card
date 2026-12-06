@@ -232,6 +232,10 @@ export class MediaView extends LitElement {
   // bottom row's exit button (config `fs_close_button`): always on screen,
   // like the close button of a pop-up the card sits in.
   @property({ type: Boolean }) cardFsClose = false;
+  // `cardFsClose` as a back chevron in the top-left corner instead of the X
+  // (config `fs_close_button: back`): the dashboards' subview back button,
+  // shown and hidden with the controls.
+  @property({ type: Boolean }) cardFsBack = false;
   // The camera screen's controls without its timeline (the multi page's clip
   // players, wide layout): the same round buttons at CLIP_CTRL_SCALE, plus a
   // seek bar over the event, - with `fsHandoff` - a "View in Timeline" pill
@@ -813,6 +817,38 @@ export class MediaView extends LitElement {
         background: rgba(255, 255, 255, 0.16);
       }
     }
+    /* cardFsBack: the same button as a back chevron, top-left - 12 px in like
+       the dashboards' subview back buttons, past the edges the system covers
+       in the frame's own orientation (the host's --upc-fs-left / --upc-fs-top:
+       turned sideways on a phone the frame's left edge is the screen's top,
+       the status bar and camera cutout). Unlike the X it comes and goes with
+       the controls (.show, like .fs-top); visibility follows the fade so a
+       hidden one can't be tapped. It sits UNDER the camera picker (8 < 9):
+       open, the sheet covers it like the rest of the screen - on top, the
+       chevron hid the first camera tile. */
+    .fs-close.back {
+      top: calc(24px + var(--upc-fs-top, env(safe-area-inset-top, 0px)));
+      right: auto;
+      left: calc(12px + var(--upc-fs-left, env(safe-area-inset-left, 0px)));
+      z-index: 8;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition:
+        transform 0.2s cubic-bezier(0.32, 0.72, 0, 1),
+        background-color 0.2s,
+        opacity 0.2s ease,
+        visibility 0s linear 0.2s;
+    }
+    .fs-close.back.show {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      transition:
+        transform 0.2s cubic-bezier(0.32, 0.72, 0, 1),
+        background-color 0.2s,
+        opacity 0.2s ease;
+    }
     .fs-close svg {
       width: 22px;
       height: 22px;
@@ -820,6 +856,7 @@ export class MediaView extends LitElement {
       stroke: currentColor;
       stroke-width: 2.6;
       stroke-linecap: round;
+      stroke-linejoin: round;
     }
     /* While the strip is up, keep every control clear of it: the bar's gradient
        still spans full width, only its contents move in. Both fullscreen
@@ -4168,16 +4205,21 @@ export class MediaView extends LitElement {
   }
 
   /** cardFs: the host's camera picker (top) and events panel (right), and the
-   *  close X when the exit is one (`cardFsClose`). */
+   *  close X - or back chevron (`cardFsBack`) - when the exit is one
+   *  (`cardFsClose`). */
   private _renderCardChrome() {
     if (!this.cardFs) return nothing;
     const show = this._followCtrl ? 'show' : '';
     return html`<div class="fs-top ${show}"><slot name="fs-top"></slot></div>
       <div class="fs-side ${show}"><slot name="fs-side"></slot></div>
       ${this.cardFsExit && this.cardFsClose
-        ? html`<button class="fs-close" @click=${this._exitCardFs} title="Close" aria-label="Close">
-            <svg viewBox="0 0 24 24"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"></path></svg>
-          </button>`
+        ? this.cardFsBack
+          ? html`<button class="fs-close back ${show}" @click=${this._exitCardFs} title="Back" aria-label="Back">
+              <svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"></path></svg>
+            </button>`
+          : html`<button class="fs-close" @click=${this._exitCardFs} title="Close" aria-label="Close">
+              <svg viewBox="0 0 24 24"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"></path></svg>
+            </button>`
         : nothing}`;
   }
 

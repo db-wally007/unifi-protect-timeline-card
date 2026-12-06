@@ -23,8 +23,9 @@
 // The grid is UNMOUNTED entirely while a clip plays (see multi-view) — the
 // only reliable way to stop <ha-camera-stream>'s decode is to unmount it.
 
-import { LitElement, html, css, nothing } from 'lit';
+import { LitElement, html, css, nothing, type PropertyValues } from 'lit';
 import { customElement, property, state } from 'lit/decorators.js';
+import { keyed } from 'lit/directives/keyed.js';
 import type { CameraEntry, HomeAssistant } from './data/types';
 import { relTime, type MultiBand } from './data/multi-events';
 import { releaseVideosIn } from './data/media-release';
@@ -302,6 +303,14 @@ export class LiveGrid extends LitElement {
     releaseVideosIn(this.renderRoot as unknown as DocumentFragment);
   }
 
+  /** A layout change renders a NEW grid (keyed in render()): release the old
+   *  tiles' decoders before they are rendered out (see disconnectedCallback). */
+  protected willUpdate(changed: PropertyValues<this>): void {
+    if (this.hasUpdated && (changed.has('columns') || changed.has('scrollMode') || changed.has('stacked'))) {
+      releaseVideosIn(this.renderRoot as unknown as DocumentFragment);
+    }
+  }
+
   protected updated(): void {
     this._watchFrames();
   }
@@ -393,11 +402,18 @@ export class LiveGrid extends LitElement {
     for (let i = 0; i < this.entries.length; i += cols) {
       rows.push(this.entries.slice(i, i + cols));
     }
-    return html`
-      <div class="grid" style="--upc-grid-aspect:${this.aspect}">
-        ${rows.map((row) => html`<div class="row">${row.map((e) => this._renderTile(e))}</div>`)}
-      </div>
-    `;
+    // Keyed on the layout: a density switch builds fresh rows. Safari kept the
+    // rows it reused from the 2-column grid at the height they had before
+    // :host([scrollmode]) gave their tiles an aspect-ratio - 0 px, so the
+    // 1-column view showed only the rows created new (2 of 4 cameras).
+    return keyed(
+      `${cols}:${this.scrollMode}:${this.stacked}`,
+      html`
+        <div class="grid" style="--upc-grid-aspect:${this.aspect}">
+          ${rows.map((row) => html`<div class="row">${row.map((e) => this._renderTile(e))}</div>`)}
+        </div>
+      `,
+    );
   }
 }
 

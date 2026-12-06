@@ -118,7 +118,7 @@ const PHONE_SCREEN_MAX_H = 500;
 // The card calls the sync service itself when the manifest is stale (job not
 // running / not run yet), at most once per SYNC_THROTTLE_MS.
 const SYNC_THROTTLE_MS = 2 * 60_000;
-const VERSION = '3.2.0';
+const VERSION = '3.3.0';
 
 // A playback-time step at least this large is a SKIP, not playback advancing;
 // the ruler glides across it. Well above the sub-second cadence of normal
@@ -865,12 +865,15 @@ export class UnifiProtectTimelineCard extends LitElement {
        controls right of it): the side cutout held in landscape - and turned
        sideways, the screen's TOP, the status bar and camera cutout (user,
        2026-10-31: skip-back sat under it on an iPhone; the simulator has no
-       inset). */
+       inset). And its top edge (media-view's back chevron sits below it):
+       turned, the screen's right side. */
     ha-card.panel.phone {
       --upc-fs-left: env(safe-area-inset-left, 0px);
+      --upc-fs-top: env(safe-area-inset-top, 0px);
     }
     ha-card.panel.phone.turned {
       --upc-fs-left: env(safe-area-inset-top, 0px);
+      --upc-fs-top: env(safe-area-inset-right, 0px);
     }
     /* Its chrome, sized for a phone: the picker's tiles and names, the
        chevrons, the events column's margins. */
@@ -2940,6 +2943,7 @@ export class UnifiProtectTimelineCard extends LitElement {
           .cardFs=${true}
           .cardFsExit=${!!this._drill || !!cfg.back_button}
           .cardFsClose=${!!cfg.fs_close_button}
+          .cardFsBack=${cfg.fs_close_button === 'back'}
           .poster=${this._panelPoster}
           .chromeHidden=${this._panelChromeHidden}
           .chromeAside=${this._calOpen && !this._calClosing}

@@ -1,5 +1,20 @@
 # Changelog
 
+## [3.3.0] - 2026-12-06
+
+### Added
+
+- **`fs_close_button: back`**: the camera screen's exit as a round glass back chevron in the
+  top-left corner, shown and hidden with the other controls - for dashboards whose subviews go
+  back with the same chevron. Placed clear of the status bar and camera cutout in every phone
+  orientation, sideways included, and covered by the camera picker while that is open.
+
+### Fixed
+
+- **Safari: the one-column live grid showed only 2 cameras.** Switching the multi page's grid to
+  one column left the first two rows at zero height; every density switch now builds the grid
+  afresh.
+
 ## [3.2.0] - 2026-11-07
 
 ### Added
@@ -253,6 +268,7 @@ No configuration options were removed in this release. Existing 2.0 configuratio
 - Initial clean-slate 2.0 release with timeline, events, multi-camera views, scrub cache helpers,
   and range-capable clip sessions.
 
+[3.3.0]: https://github.com/db-wally007/unifi-protect-timeline-card/compare/v3.2.0...v3.3.0
 [3.2.0]: https://github.com/db-wally007/unifi-protect-timeline-card/compare/v3.1.0...v3.2.0
 [3.1.0]: https://github.com/db-wally007/unifi-protect-timeline-card/compare/v3.0.0...v3.1.0
 [3.0.0]: https://github.com/db-wally007/unifi-protect-timeline-card/compare/v2.3.2...v3.0.0
