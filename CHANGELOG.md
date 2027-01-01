@@ -1,5 +1,20 @@
 # Changelog
 
+## [3.3.1] - 2027-01-01
+
+### Fixed
+
+- **A power cut could stop the scrub preview for good.** Photos the server was saving when it lost
+  power came back empty, and the scrub job then failed on the first one in every run, while
+  downloading the same half hour from the NVR each time. Empty and damaged photos are now skipped,
+  the job saves its position before it builds the photo sheets, and finished sheets are written
+  through to disk.
+- When the scrub job had been stopped for more than 24 hours, the timeline showed footage it had
+  not fetched as "no footage". Those hours now follow the NVR's own record.
+
+Both fixes are in the `protect_cache` integration: replace `custom_components/protect_cache` and
+restart Home Assistant once.
+
 ## [3.3.0] - 2026-12-06
 
 ### Added
@@ -268,6 +283,7 @@ No configuration options were removed in this release. Existing 2.0 configuratio
 - Initial clean-slate 2.0 release with timeline, events, multi-camera views, scrub cache helpers,
   and range-capable clip sessions.
 
+[3.3.1]: https://github.com/db-wally007/unifi-protect-timeline-card/compare/v3.3.0...v3.3.1
 [3.3.0]: https://github.com/db-wally007/unifi-protect-timeline-card/compare/v3.2.0...v3.3.0
 [3.2.0]: https://github.com/db-wally007/unifi-protect-timeline-card/compare/v3.1.0...v3.2.0
 [3.1.0]: https://github.com/db-wally007/unifi-protect-timeline-card/compare/v3.0.0...v3.1.0

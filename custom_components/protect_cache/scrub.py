@@ -345,29 +345,77 @@ class Deframer:
 
 # ---- sheets -------------------------------------------------------------------
 
-def _render_sheet(tiles: list[str | None], out: str, quality: int) -> None:
-    """Pack up to PER_SHEET tile JPEGs (None = black) into one sheet, atomically."""
+# A power cut leaves a file that was moved into place in the last ~30 s with its
+# name but no content (btrfs, ext4). Empty photos stopped this job for 39 h
+# (2026-12-30): every pass failed on the first one. So an empty or damaged file
+# counts as missing, and what can't be made again is flushed to disk.
+
+def _has_data(path: str) -> bool:
+    """The file exists and is not empty."""
+    try:
+        return os.path.getsize(path) > 0
+    except OSError:
+        return False
+
+
+def _tiles(folder: str) -> dict[int, str]:
+    """The photos in a work folder: slot (or overview index) -> path."""
+    return {int(f[:-4]): path for f in os.listdir(folder)
+            if f.endswith(".jpg") and f[:-4].isdigit()
+            and _has_data(path := os.path.join(folder, f))}
+
+
+def _load_photo(path: str) -> Any:
+    """A JPEG as an RGB image, None if it can't be read."""
     from PIL import Image  # noqa: PLC0415 - executor only; keeps HA startup light
 
+    try:
+        with Image.open(path) as im:
+            return im.convert("RGB")
+    except (OSError, SyntaxError, ValueError) as err:
+        _LOGGER.warning("protect scrub: skipping unreadable photo %s: %s", path, err)
+        return None
+
+
+def _move_into_place(tmp: str, path: str, keep: bool) -> None:
+    """Readers never see a half-written file. `keep`: it is never written again
+    and its photos are deleted next, so it goes to disk first."""
+    if keep:
+        fd = os.open(tmp, os.O_RDONLY)
+        try:
+            os.fsync(fd)
+        finally:
+            os.close(fd)
+    os.replace(tmp, path)
+
+
+def _render_sheet(tiles: list[str | None], out: str, quality: int, keep: bool = False) -> None:
+    """Pack up to PER_SHEET tile JPEGs (None = black) into one sheet, atomically.
+    A tile that can't be read repeats the one before it."""
+    from PIL import Image  # noqa: PLC0415
+
     sheet = Image.new("RGB", (TILE_W * COLS, TILE_H * ROWS))
+    last = None
     for i, path in enumerate(tiles):
         if path is None:
             continue
-        with Image.open(path) as im:
-            tile = im.convert("RGB")
-            if tile.size != (TILE_W, TILE_H):
-                tile = tile.resize((TILE_W, TILE_H))
-            sheet.paste(tile, ((i % COLS) * TILE_W, (i // COLS) * TILE_H))
+        tile = _load_photo(path) or last
+        if tile is None:
+            continue
+        if tile.size != (TILE_W, TILE_H):
+            tile = tile.resize((TILE_W, TILE_H))
+        sheet.paste(tile, ((i % COLS) * TILE_W, (i // COLS) * TILE_H))
+        last = tile
     tmp = out + ".tmp"
     sheet.save(tmp, "JPEG", quality=quality)
-    os.replace(tmp, out)
+    _move_into_place(tmp, out, keep)
 
 
-def _write_json(path: str, obj: Any) -> None:
+def _write_json(path: str, obj: Any, keep: bool = False) -> None:
     tmp = path + ".tmp"
     with open(tmp, "w", encoding="utf-8") as fh:
         json.dump(obj, fh)
-    os.replace(tmp, path)  # readers never see a half-written file
+    _move_into_place(tmp, path, keep)
 
 
 def _read_json(path: str) -> Any:
@@ -647,12 +695,27 @@ class ScrubJob:
 
     async def _sync_camera(self, api: Any, cam: _Camera, now: int) -> dict[str, Any]:
         await self.hass.async_add_executor_job(_ensure_dirs, cam)
-        state = await self.hass.async_add_executor_job(_read_json, os.path.join(cam.work, "state.json")) or {}
+        state_path = os.path.join(cam.work, "state.json")
+        state = await self.hass.async_add_executor_job(_read_json, state_path) or {}
         floor = (now - BACKFILL_MAX_MS) // BLOCK_MS * BLOCK_MS
         cursor = state.get("cursor")
         if not isinstance(cursor, int):
             cursor = await self.hass.async_add_executor_job(_initial_cursor, cam, now)
-        cursor = max(cursor, floor)
+        # Gaps are known from `gaps_from` on - a record kept before this
+        # version only for the photos' window (whose older part, from the first
+        # version of the mapping, was wrong: it is dropped and mapped again).
+        # _map_history extends the record back to the NVR's oldest footage.
+        if state.get("gap_record") != GAP_RECORD:
+            state["gaps"] = [g for g in state.get("gaps") or [] if g[1] > now - RETENTION_MS]
+            state["gaps_from"] = now - RETENTION_MS
+            state["gap_record"] = GAP_RECORD
+        if cursor < floor:
+            # Too far behind to fetch it all. No keyframe was asked for in the
+            # stretch skipped, which is not the same as the NVR having none: its
+            # gaps come from the NVR's own record (_map_history, from here back).
+            cursor = floor
+            state["gaps_from"] = floor
+            state["last_key"] = floor - (state.get("key_iv") or SLOT_MS)
         target = now - PULL_LAG_MS
         photos = 0
         if target - cursor >= PULL_MIN_MS:
@@ -672,25 +735,20 @@ class ScrubJob:
         if (rec_start := recording_start(api, cam.id)) is not None:
             state["recording_start"] = rec_start
         state.pop("recording_start_lq", None)  # written by a version that tried it
-        # Gaps are known from `gaps_from` on - a record kept before this
-        # version only for the photos' window (whose older part, from the first
-        # version of the mapping, was wrong: it is dropped and mapped again).
-        # _map_history extends the record back to the NVR's oldest footage.
-        if state.get("gap_record") != GAP_RECORD:
-            state["gaps"] = [g for g in state.get("gaps") or [] if g[1] > now - RETENTION_MS]
-            state["gaps_from"] = now - RETENTION_MS
-            state["gap_record"] = GAP_RECORD
         await self._map_history(api, cam, state)
         state["gaps"] = merge_gaps(state.get("gaps") or [], gaps_since(state, now))
         purge = time.monotonic() - self._purged.get(cam.slug, 0) >= PURGE_EVERY_S
         if purge:
             self._purged[cam.slug] = time.monotonic()
             await self._confirm_gone(api, cam, state, now)
-        head = await self.hass.async_add_executor_job(
+        state.pop("head", None)  # written by earlier versions, never read
+        # Saved before publishing: the photos up to the cursor are filed, so a
+        # publish that fails is repeated from them. Saved after it, a failing one
+        # fetched the same half hour from the NVR on every pass (1.3 TB in a day).
+        await self.hass.async_add_executor_job(_write_json, state_path, state)
+        await self.hass.async_add_executor_job(
             _publish, cam, cursor, now, purge, published_gaps(state, cursor, now), _recording(state),
             state.get("gone_before"))
-        state["head"] = head
-        await self.hass.async_add_executor_job(_write_json, os.path.join(cam.work, "state.json"), state)
         return {"photos": photos, "behind_s": round((now - cursor) / 1000)}
 
     async def _confirm_gone(self, api: Any, cam: _Camera, state: dict[str, Any], now: int) -> None:
@@ -963,7 +1021,7 @@ def _file_tiles(cam: _Camera, tmp: str, times: list[int], start: int, end: int) 
         bdir = os.path.join(cam.work, str(block))
         os.makedirs(bdir, exist_ok=True)
         dst = os.path.join(bdir, f"{slot}.jpg")
-        if not os.path.exists(dst):
+        if not _has_data(dst):
             os.replace(os.path.join(tmp, name), dst)
             filed += 1
     return filed
@@ -986,8 +1044,7 @@ def _publish(cam: _Camera, cursor: int, now: int, purge: bool = True,
         if n <= 0:
             continue
         bdir = os.path.join(cam.work, str(block))
-        tiles = {int(f[:-4]): os.path.join(bdir, f) for f in os.listdir(bdir)
-                 if f.endswith(".jpg") and f[:-4].isdigit()}
+        tiles = _tiles(bdir)
         if not tiles:
             if n == SLOTS:
                 shutil.rmtree(bdir, ignore_errors=True)  # nothing recorded in it
@@ -1003,11 +1060,11 @@ def _publish(cam: _Camera, cursor: int, now: int, purge: bool = True,
             # A sheet never changes once written: a full one's slots are all
             # behind the cursor, and a partial one's name states how many
             # slots it holds - a pass that added none re-uses it as it is.
-            if not os.path.exists(path):
-                _render_sheet(slots[k * PER_SHEET:(k + 1) * PER_SHEET], path, SHEET_QUALITY)
+            if not _has_data(path):
+                _render_sheet(slots[k * PER_SHEET:(k + 1) * PER_SHEET], path, SHEET_QUALITY, keep=full)
             sheets.append(name)
         if complete:
-            _write_json(os.path.join(cam.dir, f"{block}{FAST_SUFFIX}"), _sidecar(sheets, SLOTS))
+            _write_json(os.path.join(cam.dir, f"{block}{FAST_SUFFIX}"), _sidecar(sheets, SLOTS), keep=True)
             # Keep the photos the hour's overview needs, drop the rest.
             hour = block // OVERVIEW_MS * OVERVIEW_MS
             odir = os.path.join(cam.work, f"o{hour}")
@@ -1040,9 +1097,8 @@ def _publish_overviews(cam: _Camera, cursor: int) -> None:
         if cursor < hour + OVERVIEW_MS:
             continue
         odir = os.path.join(cam.work, d)
-        tiles = {int(f[:-4]): os.path.join(odir, f) for f in os.listdir(odir)
-                 if f.endswith(".jpg") and f[:-4].isdigit()}
-        if tiles and not os.path.exists(os.path.join(cam.dir, f"o{hour}{FAST_SUFFIX}")):
+        tiles = _tiles(odir)
+        if tiles and not _has_data(os.path.join(cam.dir, f"o{hour}{FAST_SUFFIX}")):
             # Blocks this job did not make (the hour it took over from the
             # pyscript job) have no photos here: cut them from those blocks'
             # published sheets. Anything still missing (a gap) gets the same
@@ -1053,17 +1109,15 @@ def _publish_overviews(cam: _Camera, cursor: int) -> None:
             for k in range((per_hour + PER_SHEET - 1) // PER_SHEET):
                 name = f"o{hour}.f{k + 1}.jpg"
                 _render_sheet(slots[k * PER_SHEET:(k + 1) * PER_SHEET], os.path.join(cam.dir, name),
-                              SHEET_QUALITY)
+                              SHEET_QUALITY, keep=True)
                 sheets.append(name)
-            _write_json(os.path.join(cam.dir, f"o{hour}{FAST_SUFFIX}"), _sidecar(sheets, per_hour))
+            _write_json(os.path.join(cam.dir, f"o{hour}{FAST_SUFFIX}"), _sidecar(sheets, per_hour), keep=True)
         shutil.rmtree(odir, ignore_errors=True)
 
 
 def _crop_from_blocks(cam: _Camera, hour: int, missing: list[int], odir: str) -> dict[int, str]:
     """Overview photos for `missing` indexes cut out of published block sheets,
     using each block's own sidecar (its photo count varies with its maker)."""
-    from PIL import Image  # noqa: PLC0415
-
     out: dict[int, str] = {}
     sidecars: dict[int, Any] = {}
     sheets: dict[str, Any] = {}
@@ -1083,7 +1137,7 @@ def _crop_from_blocks(cam: _Camera, hour: int, missing: list[int], odir: str) ->
                 continue
             if name not in sheets:
                 path = os.path.join(cam.dir, name)
-                sheets[name] = Image.open(path).convert("RGB") if os.path.exists(path) else None
+                sheets[name] = _load_photo(path) if os.path.exists(path) else None
             if (sheet := sheets[name]) is None:
                 continue
             pos = idx % per

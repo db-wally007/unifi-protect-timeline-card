@@ -9440,7 +9440,7 @@ const Na = 3e4, Wi = 0.4, Ha = u`<svg viewBox="0 0 24 24">
 </svg>`, Va = u`<svg viewBox="0 0 24 24">
   <rect x="4" y="5" width="6.6" height="14" rx="1.5"></rect>
   <rect x="13.4" y="5" width="6.6" height="14" rx="1.5"></rect>
-</svg>`, Wa = 6e4, qa = 100, ja = 52, Ga = 40, Ka = 72, Ya = 84, $e = 12, Xa = 24, bt = 28, Za = 150, Ja = 160, Qa = 500, tn = 2 * 6e4, en = "3.3.0", sn = 2e3, on = 1e3, rn = 33, an = 1.3, nn = 1.15;
+</svg>`, Wa = 6e4, qa = 100, ja = 52, Ga = 40, Ka = 72, Ya = 84, $e = 12, Xa = 24, bt = 28, Za = 150, Ja = 160, Qa = 500, tn = 2 * 6e4, en = "3.3.1", sn = 2e3, on = 1e3, rn = 33, an = 1.3, nn = 1.15;
 let Et = 0, qi = "", $ = class extends Z {
   constructor() {
     super(...arguments), this._gaps = [], this._targetTime = Date.now(), this._scrubbing = !1, this._liveMode = !0, this._livePaused = !1, this._now = Date.now(), this._nvrId = "", this._mode = "timeline", this._activeCamera = "", this._swapDir = 0, this._xf = null, this._panelChromeHidden = !1, this._xfToken = 0, this._galleryOpen = !1, this._eventsOpen = !1, this._eventsMounted = !1, this._calOpen = !1, this._zoomPanel = !1, this._calCursor = { y: 0, m: 0 }, this._hostWidth = 0, this._hostHeight = 0, this._thumbVersion = 0, this._clipEnd = 0, this._manifestBands = [], this._preMs = 0, this._postMs = 0, this._lastSyncTrigger = 0, this._loader = new as(2, () => {

@@ -539,6 +539,17 @@ of each and editing either path edits this repo. Two consequences:
 - **The scrub job's cursor follows ARRIVED keyframes, never the requested end.** Accepting the
   requested end near live filled not-yet-written slots with the previous photo FOREVER (sheets
   are immutable). Only an empty range that ended >60 s ago is a gap.
+- **One damaged file must cost one photo, never the job (2026-12-30, power cut).** A file moved
+  into place in the last ~30 s before a power cut comes back with its name and NO content (btrfs,
+  ext4; a rename over an existing file is safe, a new name is not). 26 empty tiles then failed
+  every pass for 39 h: the exception came before state.json was written, so each pass also fetched
+  the same half hour again (150 Mbit/s, 1.3 TB in a day). Now an empty file counts as missing
+  (`_has_data`, `_tiles`), an unreadable one repeats the photo before it (`_load_photo`),
+  state.json is written BEFORE `_publish`, and finished sheets and sidecars are fsynced (`keep`)
+  because their tiles are deleted right after - head files are not, they live 3 minutes.
+- **A cursor moved up to the `BACKFILL_MAX_MS` floor is not a gap.** Nothing was asked for in the
+  stretch skipped, so the next keyframe after `last_key` says nothing about it (it drew 16 h of
+  real footage as "no footage"). `gaps_from` goes to the floor and `_map_history` fills it in.
 - **These cameras record `always`, not `adaptive`** (`select.*_recording_mode`, all three).
   So there is no cheap 640x360 idle tier — idle costs the same ~50 MB/min as event footage.
   Re-check before relying on either behaviour.
